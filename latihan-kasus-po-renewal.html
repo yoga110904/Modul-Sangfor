@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan kasus PO renewal</title>
+<meta name="claude:search" content="Kumpulan 14 kasus latihan renewal Sangfor dengan PO partner dan BOQ dummy, berbahasa Indonesia. Tiap kasus punya skenario berbeda seperti diskon, margin tidak sehat, SVS, MDF, instalasi, dua jenis produk, BOQ salah, perubahan kurs, dan partner belum bayar. Pengguna menghitung revenue, COGS, GP, margin, memilih jalur review, lalu memeriksa jawaban dengan pembahasan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Bricolage+Grotesque:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: kisi nomor kasus di atas, satu kasus terbuka di bawah: dokumen (PO, BOQ) kiri, jawaban kanan */
+:root{
+  --bg:#f5f6f4; --surface:#ffffff; --ink:#1c2420; --muted:#5b6a62; --line:#d9dfda;
+  --accent:#0f6b5c; --accent-soft:#dff0ec;
+  --warn:#9a5b00; --warn-soft:#fbefd6; --bad:#a3302a; --bad-soft:#f8e1de; --good:#1d7a3f; --good-soft:#dcf1e3;
+  --paper:#fffdf8; --paper-ink:#23282b;
+  --f-display:'Bricolage Grotesque','IBM Plex Sans',system-ui,sans-serif;
+  --f-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121715; --surface:#1a211e; --ink:#e6ece8; --muted:#9baba3; --line:#2e3a35;
+  --accent:#4cc3ab; --accent-soft:#17332d;
+  --warn:#e3b05a; --warn-soft:#3a2d12; --bad:#ef8a82; --bad-soft:#3d1c19; --good:#6fd394; --good-soft:#15331f;
+  --paper:#202825; --paper-ink:#e6ece8; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#121715; --surface:#1a211e; --ink:#e6ece8; --muted:#9baba3; --line:#2e3a35;
+  --accent:#4cc3ab; --accent-soft:#17332d;
+  --warn:#e3b05a; --warn-soft:#3a2d12; --bad:#ef8a82; --bad-soft:#3d1c19; --good:#6fd394; --good-soft:#15331f;
+  --paper:#202825; --paper-ink:#e6ece8; color-scheme:dark;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 60px}
+header{padding:28px 0 12px}
+.k{font:500 12px var(--f-mono);color:var(--accent);margin:0 0 6px}
+h1{font:700 clamp(26px,4vw,36px)/1.1 var(--f-display);margin:0 0 6px}
+header p{margin:0;color:var(--muted);max-width:68ch}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{padding:8px 16px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#06201a}}
+:root[data-theme="dark"] .btn{color:#06201a}
+.btn.o{background:transparent;color:var(--accent)}
+.stat{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 8px}
+.stat b{font:600 15px var(--f-mono)}
+.prog{flex:1;min-width:160px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0 20px}
+.cb{text-align:left;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);display:grid;gap:4px}
+.cb .no{font:600 12px var(--f-mono);color:var(--muted);display:flex;justify-content:space-between}
+.cb .tt{font-size:13px;font-weight:600;line-height:1.3}
+.cb.on{border-color:var(--accent);background:var(--accent-soft)}
+.cb.ok .no::after{content:"✓ benar";color:var(--good)}
+.cb.try .no::after{content:"dicoba";color:var(--warn)}
+.lv{font:500 11px var(--f-mono);padding:1px 6px;border-radius:4px;width:fit-content;background:var(--bg);color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:14px}
+h2{font:700 22px/1.2 var(--f-display);margin:0 0 4px}
+h3{font:600 15px var(--f-body);margin:0 0 10px}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}
+.chip{font-size:13px;padding:3px 9px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.chip.w{background:var(--warn-soft);border-color:transparent;color:var(--warn)}
+.doc{background:var(--paper);color:var(--paper-ink);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:14px;font-size:13.5px}
+.doc h4{margin:0 0 8px;font:600 13px var(--f-mono);letter-spacing:.03em;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.doc .meta{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;margin-bottom:10px;font-size:13px}
+@media(max-width:560px){.doc .meta{grid-template-columns:1fr}}
+.doc .meta span{color:var(--muted)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 11px var(--f-mono);color:var(--muted);white-space:nowrap}
+td.n,th.n{text-align:right;font-family:var(--f-mono);white-space:nowrap}
+tr.tot td{font-weight:600;border-top:2px solid var(--paper-ink);border-bottom:0}
+.field{display:grid;gap:3px;margin-bottom:10px}
+.field label{font-size:13px;font-weight:500}
+.field small{color:var(--muted);font-size:12px}
+input[type=number],select{padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;width:100%;min-width:0}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:560px){.f2{grid-template-columns:1fr}}
+.chk{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:14px}
+.chk input{margin-top:4px;accent-color:var(--accent)}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.good{background:var(--good-soft);color:var(--good)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.res .row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.res small{display:block;color:var(--muted)}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;font-size:14px}
+.note.w{border-color:var(--warn);background:var(--warn-soft)}
+.work{font-size:14px}
+.work ol{margin:6px 0;padding-left:20px}
+.work li{margin-bottom:4px}
+.mono{font-family:var(--f-mono);font-size:.93em}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="k">PT HELIOS · LATIHAN KASUS</p>
+  <h1>Latihan kasus PO renewal</h1>
+  <p>Empat belas PO dummy dengan jebakan berbeda. Baca PO dan BOQ, hitung sendiri, pilih jalur review, lalu periksa. Semua nama, kode part, dan harga adalah dummy. Tanggal latihan: 18 Desember 2026.</p>
+</header>
+
+<div class="card" style="margin-bottom:10px">
+  <h3 style="margin-bottom:6px">Aturan hitung untuk latihan</h3>
+  <ul style="margin:0;padding-left:20px;font-size:14px">
+    <li>COGS = harga net BOQ (USD) × qty × rate SICTI hari ini.</li>
+    <li>Revenue = harga PO <b>sebelum pajak</b>. Bila PO hanya menampilkan total dengan PPN 12% (DPP 11/12), bagi total dengan 1,11.</li>
+    <li>SVS: revenue = harga request × 0,84. CoF 1% dari COGS hanya bila kasus menyebutnya. Internal services dihitung dari harga PO sebelum pajak, hanya bila kasus menyebutnya.</li>
+    <li>GP = Revenue − COGS − CoF − internal services. Margin = GP ÷ Revenue. Di atas 4% dianggap sehat.</li>
+  </ul>
+  <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">Aturan SVS, CoF, internal services, dan batas 4% berasal dari catatan Anda dan sebagian belum dikonfirmasi ke senior. Ini aturan latihan, bukan kebijakan resmi.</p>
+</div>
+
+<div class="stat"><b id="st">0 / 14</b><span>kasus benar</span><div class="prog"><i id="pg"></i></div><button class="btn o" id="rnd" type="button">Kasus acak yang belum benar</button></div>
+<div class="grid" id="grid"></div>
+<div id="view"></div>
+</div>
+
+<script>
+const $=i=>document.getElementById(i);
+const nf=(n,d=2)=>isFinite(n)?n.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d}):'-';
+const rp=n=>'Rp '+nf(n,0);
+const rp2=n=>'Rp '+nf(n,2);
+const KEY='rcase1';
+let S={cur:0,ans:{},res:{}};
+
+const IAG=(q=1,disc=0)=>[{code:'ESS-IAG30-1Y',desc:'Essential Bundle IAG30, 1 Year',q,usd:640,disc},{code:'STS-IAG30-1Y',desc:'Software and Technical Support, 1 year',q,usd:128,disc:0},{code:'HRTF-IAG30-1Y',desc:'Return To Factory Hardware Support, 1 year',q,usd:128,disc:0}];
+const NGAF=(q=1,disc=0)=>[{code:'PM-1050A-1Y',desc:'Premium Bundle NGAF 1050A, 1 Year',q,usd:1120,disc},{code:'STS-1050A-1Y',desc:'Software Upgrade, 24x7 Technical Support, 1 year',q,usd:112,disc:0},{code:'HRTF-1050A-1Y',desc:'Return to Factory, 1 year',q,usd:224,disc:0}];
+
+const TRAP={
+ one_line:'Harga PO ditaruh di satu baris, baris lain bernilai 0. Total tetap yang dipakai.',
+ disc:'Ada diskon di BOQ. Pakai harga net setelah diskon.',
+ cof:'ToP setelah delivery dan atasan meminta CoF 1% masuk COGS.',
+ unhealthy:'Margin tidak sehat (4% atau kurang).',
+ qty:'Qty lebih dari 1. Kalikan harga satuan dengan qty.',
+ ppn_total:'PO hanya menampilkan total termasuk PPN. Revenue dihitung balik.',
+ svs:'Ada SVS. Harga request dikali 0,84.',
+ mdf:'Ada MDF/Pcash. Approval Manager dulu, baru GM.',
+ inst:'PID Installation = Yes. Ada internal services dan koordinasi dengan ko Ernest.',
+ two_prod:'Dua jenis produk dalam satu PO (IAG dan NGAF).',
+ boq_sum:'Grand total di dokumen BOQ berbeda dari jumlah barisnya.',
+ boq_exp:'BOQ sudah lewat masa berlaku.',
+ kurs:'Rate SICTI hari ini berbeda dari rate yang dipakai di kalkulasi lama.',
+ unpaid:'Partner belum bayar padahal ToP mewajibkannya.',
+ po_quo:'Subtotal PO tidak sama dengan quotation Helios.'
+};
+
+const CASES=[
+ {t:'Renewal IAG standar',lv:'Dasar',story:'PT Nusa Data Prima memperpanjang satu unit IAG untuk PT Kencana Tambang. Seperti kasus Asmin, harga di PO hanya ada di satu baris.',bp:'PT Nusa Data Prima',eu:'PT Kencana Tambang',po:'PO/NDP/12/26/0101',expiry:'20 Jan 2027',top:'a30',kurs:18600,boq:IAG(),mk:.17,style:'one',ppn:'split',fl:{},traps:['one_line']},
+ {t:'NGAF dengan diskon Sangfor',lv:'Menengah',story:'PT Arga Solusi memperpanjang satu NGAF untuk RS Harapan Sentosa. Sangfor memberi diskon 8% di baris bundle. Atasan meminta CoF 1% dimasukkan karena ToP 45 hari.',bp:'PT Arga Solusi',eu:'RS Harapan Sentosa',po:'PO/ARS/12/26/0412',expiry:'05 Feb 2027',top:'a45',kurs:18600,boq:NGAF(1,8),mk:.15,style:'split',ppn:'split',fl:{cof:1},traps:['disc','cof']},
+ {t:'Margin tipis dua unit',lv:'Dasar',story:'PT Mitra Jaringan menekan harga untuk dua unit IAG milik PT Samudra Logistik. PO sudah terbit.',bp:'PT Mitra Jaringan',eu:'PT Samudra Logistik',po:'PO/MJN/12/26/0087',expiry:'12 Jan 2027',top:'a30',kurs:18600,boq:IAG(2),mk:.034,style:'split',ppn:'split',fl:{},traps:['qty','unhealthy']},
+ {t:'Tiga unit NGAF',lv:'Dasar',story:'PT Data Bersama memperpanjang tiga unit NGAF untuk Pemda Kabupaten Sukamaju.',bp:'PT Data Bersama',eu:'Pemda Kabupaten Sukamaju',po:'PO/DBS/12/26/0230',expiry:'31 Jan 2027',top:'a30',kurs:18600,boq:NGAF(3),mk:.13,style:'split',ppn:'split',fl:{},traps:['qty']},
+ {t:'PO hanya menampilkan total',lv:'Menengah',story:'PO dari PT Cakra Integrasi hanya menampilkan satu angka Total yang sudah termasuk PPN. Anda perlu menghitung harga sebelum pajak.',bp:'PT Cakra Integrasi',eu:'PT Fajar Manufaktur',po:'CKI/PO/2026/1177',expiry:'18 Jan 2027',top:'a30',kurs:18600,boq:IAG(),mk:.16,style:'split',ppn:'totalOnly',fl:{},traps:['ppn_total']},
+ {t:'Contingency SVS',lv:'Menengah',story:'PT Lintas Teknologi meminta renewal NGAF dengan SVS untuk PT Bahari Energi. Harga di PO adalah harga request, belum dipotong pajak SVS.',bp:'PT Lintas Teknologi',eu:'PT Bahari Energi',po:'PO/LTK/12/26/0555',expiry:'25 Jan 2027',top:'a30',kurs:18600,boq:NGAF(1),mk:.30,style:'split',ppn:'split',fl:{svs:1},traps:['svs']},
+ {t:'MDF dan Pcash',lv:'Menengah',story:'Vendor menyediakan MDF untuk renewal dua unit IAG milik PT Gemilang Retail lewat partner PT Karya Nusantara, dan partner meminta Pcash.',bp:'PT Karya Nusantara',eu:'PT Gemilang Retail',po:'KN/PO/12/26/0309',expiry:'15 Jan 2027',top:'a30',kurs:18600,boq:IAG(2),mk:.20,style:'split',ppn:'split',fl:{mdf:1},traps:['qty','mdf']},
+ {t:'Dengan instalasi',lv:'Menengah',story:'Renewal satu IAG untuk PT Citra Pangan disertai instalasi ulang oleh tim internal. PID Installation = Yes dengan internal services 15%.',bp:'PT Solusi Prima',eu:'PT Citra Pangan',po:'PO/SPR/12/26/0144',expiry:'28 Jan 2027',top:'a30',kurs:18600,boq:IAG(),mk:.45,style:'split',ppn:'split',fl:{inst:15},traps:['inst']},
+ {t:'Dua jenis produk',lv:'Lanjut',story:'PT Tirta Digital memperpanjang satu IAG dan satu NGAF dalam satu PO untuk Universitas Nusa Bangsa. Pipeline akan punya dua produk (Add Product).',bp:'PT Tirta Digital',eu:'Universitas Nusa Bangsa',po:'TDG/PO/26/12/0620',expiry:'10 Feb 2027',top:'a30',kurs:18600,boq:IAG().concat(NGAF()),mk:.14,style:'split',ppn:'split',fl:{},traps:['two_prod']},
+ {t:'BOQ salah dan kedaluwarsa',lv:'Menengah',story:'BOQ dari Sangfor bertanggal 25 Nov 2026 dengan masa berlaku 2 minggu. Anda baru memakainya hari ini. Grand total di dokumennya juga terlihat janggal.',bp:'PT Prima Konektivitas',eu:'PT Delta Pertambangan',po:'PKN/PO/12/26/0098',expiry:'22 Jan 2027',top:'a30',kurs:18600,boq:IAG(),docExtra:12.5,boqDate:'25 Nov 2026',mk:.18,style:'split',ppn:'split',fl:{},traps:['boq_sum','boq_exp']},
+ {t:'Rate naik setelah kalkulasi',lv:'Lanjut',story:'Kemarin Anda menghitung dengan rate 18.579 dan margin terlihat aman. Hari ini rate SICTI 18.800 sedangkan harga PO sudah tetap. Hitung dengan rate hari ini.',bp:'PT Bintang Jaringan',eu:'PT Karunia Farma',po:'PO/BJN/12/26/0203',expiry:'30 Jan 2027',top:'a30',kurs:18800,kursOld:18579,boq:NGAF(1),mk:.05,style:'split',ppn:'split',fl:{},traps:['kurs','unhealthy']},
+ {t:'On PO tapi belum bayar',lv:'Dasar',story:'PO PT Mega Link memakai ToP On PO untuk satu unit IAG milik PT Sinar Kemasan. Bagian keuangan belum menerima pembayaran dari partner.',bp:'PT Mega Link',eu:'PT Sinar Kemasan',po:'MGL/PO/12/26/0501',expiry:'14 Jan 2027',top:'onpo',paid:false,kurs:18600,boq:IAG(),mk:.14,style:'split',ppn:'split',fl:{},traps:['unpaid']},
+ {t:'PO tidak sama dengan quotation',lv:'Lanjut',story:'Quotation Helios untuk PT Sentral Teknik adalah harga di dokumen quotation. PO yang masuk nilainya lebih rendah 3%, kemungkinan hasil negosiasi sendiri oleh partner. Hitung margin dengan nilai PO.',bp:'PT Sentral Teknik',eu:'PT Wijaya Kimia',po:'STK/PO/12/26/0777',expiry:'08 Feb 2027',top:'a30',kurs:18600,boq:NGAF(1),mk:.06,poMult:.97,style:'split',ppn:'split',fl:{},traps:['po_quo','unhealthy']},
+ {t:'Gabungan: SVS, instalasi, CoF',lv:'Lanjut',story:'PT Optima Network memperpanjang dua unit NGAF untuk PT Bumi Energi Nusantara. Sangfor memberi diskon 5%, ada SVS, instalasi (internal services 15%), ToP 45 hari dengan CoF 1%.',bp:'PT Optima Network',eu:'PT Bumi Energi Nusantara',po:'OPT/PO/12/26/1010',expiry:'20 Feb 2027',top:'a45',kurs:18600,boq:NGAF(2,5),mk:.55,style:'split',ppn:'split',fl:{svs:1,inst:15,cof:1},traps:['qty','disc','svs','inst','cof']}
+];
+const TOPT={onpo:'On PO',before:'Before Delivery',a30:'30 hari setelah delivery',a45:'45 hari setelah delivery'};
+
+/* ---------- hitung jawaban benar ---------- */
+function solve(c){
+  const L=c.boq.map(l=>({...l,net:+(l.usd*(1-l.disc/100)).toFixed(2)}));
+  L.forEach(l=>l.sub=+(l.net*l.q).toFixed(2));
+  const usd=+L.reduce((a,l)=>a+l.sub,0).toFixed(2);
+  const docTotal=+(usd+(c.docExtra||0)).toFixed(2);
+  const kd=c.kursOld||c.kurs,cogsD=usd*kd;
+  const quo=Math.round(cogsD*(1+c.mk)/100)*100;
+  const sub=c.poMult?Math.round(quo*c.poMult/100)*100:quo;
+  const ppnAmt=Math.round(sub*11/12*0.12),total=sub+ppnAmt;
+  const cogs=usd*c.kurs;
+  const revNet=c.fl.svs?sub*0.84:sub;
+  const cof=c.fl.cof?cogs*0.01:0,inst=c.fl.inst?sub*c.fl.inst/100:0;
+  const gp=revNet-cogs-cof-inst,m=revNet>0?gp/revNet*100:0;
+  const healthy=m>4&&gp>0;
+  const route=c.fl.svs?'svs':c.fl.mdf?'mdf':healthy?'leader':'diskusi';
+  const paid=c.paid===undefined?true:c.paid;
+  const act=c.top==='onpo'?(paid?'ok':'hold'):c.top==='before'?(paid?'ok':'loading'):'tempo';
+  // PO lines
+  let poL;
+  if(c.style==='one')poL=L.map((l,i)=>({code:l.code,desc:l.desc,q:l.q,unit:i===0?sub/l.q:0}));
+  else{let acc=0;poL=L.map((l,i)=>{let am=i===L.length-1?sub-acc:Math.round(sub*l.sub/usd/100)*100;acc+=am;return {code:l.code,desc:l.desc,q:l.q,unit:am/l.q}})}
+  return {L,usd,docTotal,sub,quo,ppnAmt,total,cogs,revNet,cof,inst,gp,m,healthy,route,act,poL,kd};
+}
+CASES.forEach((c,i)=>{c.id=i;c.r=solve(c)});
+
+const ROUTES={leader:'Leader (kak Via), CC Manager (ko Ernest) dan GM (ci Vinlux)',diskusi:'Diskusi margin dengan Leader (kak Via) dan Manager (ko Ernest) dulu',mdf:'Manager (ko Ernest) dulu, lalu GM (ci Vinlux)',svs:'GM (ci Vinlux) dan Presdir (ci Pony) lewat email'};
+const ACTS={ok:'PO ke Sangfor boleh dan lisensi boleh diproses',hold:'Tahan PO ke Sangfor sampai partner bayar',loading:'Boleh loading ke Sangfor, tahan delivery dan lisensi sampai bayar OK',tempo:'PO ke Sangfor boleh, tagih partner sesuai ToP setelah delivery'};
+const POOL=Object.keys(TRAP);
+
+/* ---------- tampilan ---------- */
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}}
+function drawGrid(){
+  const done=Object.values(S.res).filter(r=>r.ok).length;
+  $('st').textContent=done+' / '+CASES.length;$('pg').style.width=done/CASES.length*100+'%';
+  $('grid').innerHTML=CASES.map((c,i)=>{const r=S.res[i];return `<button type="button" class="cb ${i===S.cur?'on':''} ${r?(r.ok?'ok':'try'):''}" data-i="${i}"><span class="no">Kasus ${i+1} </span><span class="tt">${c.t}</span><span class="lv">${c.lv}</span></button>`}).join('');
+}
+function docPO(c){
+  const r=c.r;
+  const lines=r.poL.map(l=>`<tr><td>${l.code}</td><td>${l.desc}</td><td class="n">${l.q}</td><td class="n">${nf(l.unit)}</td><td class="n">${nf(l.unit*l.q)}</td></tr>`).join('');
+  const sum=c.ppn==='totalOnly'?`<tr class="tot"><td colspan="4">Total (sudah termasuk PPN 12%)</td><td class="n">${nf(r.total)}</td></tr>`:`<tr><td colspan="4" style="text-align:right">Sub Total</td><td class="n">${nf(r.sub)}</td></tr><tr><td colspan="4" style="text-align:right">Diskon</td><td class="n">0,00</td></tr><tr><td colspan="4" style="text-align:right">DPP PPN</td><td class="n">${nf(r.sub*11/12)}</td></tr><tr><td colspan="4" style="text-align:right">PPN (12%)</td><td class="n">${nf(r.ppnAmt)}</td></tr><tr class="tot"><td colspan="4">Total</td><td class="n">${nf(r.total)}</td></tr>`;
+  return `<div class="doc"><h4><span>PURCHASE ORDER · DUMMY</span><span>${c.po}</span></h4>
+   <div class="meta"><div><span>Dari:</span> ${c.bp}</div><div><span>Kepada:</span> PT Helios Informatika Nusantara</div><div><span>End user:</span> ${c.eu}</div><div><span>Terms of Payment:</span> ${TOPT[c.top]}</div><div><span>Lisensi berakhir:</span> ${c.expiry}</div><div><span>Quotation Helios:</span> ${rp2(r.quo)} (sebelum pajak)</div></div>
+   <div class="tw"><table><thead><tr><th>Item</th><th>Deskripsi</th><th class="n">Qty</th><th class="n">Unit price</th><th class="n">Amount</th></tr></thead><tbody>${lines}${sum}</tbody></table></div></div>`;
+}
+function docBOQ(c){
+  const r=c.r;
+  const lines=r.L.map(l=>`<tr><td>${l.code}</td><td>${l.desc}</td><td class="n">${l.q}</td><td class="n">${nf(l.usd)}</td><td class="n">${l.disc?l.disc+'%':'-'}</td><td class="n">${nf(l.net)}</td><td class="n">${nf(l.sub)}</td></tr>`).join('');
+  return `<div class="doc"><h4><span>BOQ SANGFOR · DUMMY</span><span>${c.boqDate||'15 Des 2026'}</span></h4>
+   <div class="tw"><table><thead><tr><th>Kode</th><th>Deskripsi</th><th class="n">Qty</th><th class="n">List USD</th><th class="n">Disc</th><th class="n">Net USD</th><th class="n">Subtotal</th></tr></thead><tbody>${lines}<tr class="tot"><td colspan="6">Grand Total (USD)</td><td class="n">${nf(r.docTotal)}</td></tr></tbody></table></div>
+   <p style="margin:8px 0 0;font-size:12px;color:var(--muted)">Notes: BoQ valid time 2 weeks. Pajak dan instalasi dari Sangfor tidak termasuk. License and service have to be renewed annually.</p></div>`;
+}
+function chips(c){
+  const a=[`Rate SICTI hari ini: ${nf(c.kurs,0)}`];
+  if(c.kursOld)a.push(`Rate kalkulasi lama: ${nf(c.kursOld,0)}`);
+  a.push('ToP: '+TOPT[c.top]);
+  if(c.paid===false)a.push('Partner belum bayar');if(c.paid===true)a.push('Partner sudah bayar');
+  if(c.fl.cof)a.push('CoF 1% berlaku');if(c.fl.svs)a.push('SVS (× 0,84)');if(c.fl.mdf)a.push('MDF / Pcash');if(c.fl.inst)a.push(`Installation Yes, internal services ${c.fl.inst}%`);
+  return a.map((x,i)=>`<span class="chip ${i>0&&/SVS|MDF|Installation|CoF|belum bayar/.test(x)?'w':''}">${x}</span>`).join('');
+}
+function trapOpts(c,i){
+  const own=c.traps,dec=[];
+  for(let k=0;dec.length<3&&k<POOL.length;k++){const id=POOL[(i*3+k*2+1)%POOL.length];if(!own.includes(id)&&!dec.includes(id))dec.push(id)}
+  const all=own.concat(dec).sort((a,b)=>((a.charCodeAt(0)*7+i)%11)-((b.charCodeAt(0)*7+i)%11)||a.localeCompare(b));
+  return all;
+}
+function view(){
+  const i=S.cur,c=CASES[i],a=S.ans[i]||{},res=S.res[i];
+  const opts=trapOpts(c,i);
+  $('view').innerHTML=`<div class="card"><h2>Kasus ${i+1}: ${c.t} <span class="lv">${c.lv}</span></h2><p style="margin:4px 0 0">${c.story}</p><div class="chips">${chips(c)}</div></div>
+  <div class="cols"><div>${docPO(c)}${docBOQ(c)}</div>
+  <div class="card"><h3>Jawaban Anda</h3>
+   <div class="f2"><div class="field"><label for="a-rev">Revenue (Rp)</label><input id="a-rev" type="number" step="any" value="${a.rev??''}"><small>Setelah SVS bila ada, sebelum pajak</small></div>
+   <div class="field"><label for="a-cogs">COGS dasar (Rp)</label><input id="a-cogs" type="number" step="any" value="${a.cogs??''}"><small>USD net × qty × rate, tanpa CoF</small></div>
+   <div class="field"><label for="a-gp">GP (Rp)</label><input id="a-gp" type="number" step="any" value="${a.gp??''}"><small>Sudah dikurangi CoF dan internal services</small></div>
+   <div class="field"><label for="a-m">Margin (%)</label><input id="a-m" type="number" step="any" value="${a.m??''}"></div></div>
+   <div class="field"><label for="a-route">Jalur review</label><select id="a-route"><option value="">Pilih</option>${Object.keys(ROUTES).map(k=>`<option value="${k}" ${a.route===k?'selected':''}>${ROUTES[k]}</option>`).join('')}</select></div>
+   <div class="field"><label for="a-act">Tindakan order</label><select id="a-act"><option value="">Pilih</option>${Object.keys(ACTS).map(k=>`<option value="${k}" ${a.act===k?'selected':''}>${ACTS[k]}</option>`).join('')}</select></div>
+   <p style="margin:8px 0 6px;font-weight:500;font-size:13px">Centang yang benar-benar ada di kasus ini</p>
+   ${opts.map(t=>`<div class="chk"><input type="checkbox" id="t-${t}" ${(a.traps||[]).includes(t)?'checked':''}><label for="t-${t}">${TRAP[t]}</label></div>`).join('')}
+   <div class="acts"><button class="btn" id="chk" type="button">Periksa jawaban</button><button class="btn o" id="rev" type="button">Lihat pembahasan saja</button></div>
+   <div id="out">${res?outHTML(c,i,res):''}</div>
+  </div></div>`;
+  $('chk').onclick=()=>check(true);$('rev').onclick=()=>check(false);
+}
+function readAns(){
+  const g=id=>$(id).value;const i=S.cur;
+  S.ans[i]={rev:g('a-rev'),cogs:g('a-cogs'),gp:g('a-gp'),m:g('a-m'),route:g('a-route'),act:g('a-act'),traps:CASES[i]?trapOpts(CASES[i],i).filter(t=>$('t-'+t)&&$('t-'+t).checked):[]};
+  return S.ans[i];
+}
+function near(u,e,tolAbs){const x=parseFloat(u);return isFinite(x)&&Math.abs(x-e)<=Math.max(tolAbs,Math.abs(e)*0.002)}
+function check(grade){
+  const i=S.cur,c=CASES[i],r=c.r,a=readAns();
+  if(!grade){$('out').innerHTML=outHTML(c,i,{grade:false,items:[],missing:[],wrong:[],ok:false});return}
+  const items=[
+   ['Revenue',near(a.rev,r.revNet,1500),rp2(r.revNet)],
+   ['COGS dasar',near(a.cogs,r.cogs,1500),rp2(r.cogs)],
+   ['GP',near(a.gp,r.gp,2500),rp2(r.gp)],
+   ['Margin',(isFinite(parseFloat(a.m))&&Math.abs(parseFloat(a.m)-r.m)<=0.15),nf(r.m)+'%'],
+   ['Jalur review',a.route===r.route,ROUTES[r.route]],
+   ['Tindakan order',a.act===r.act,ACTS[r.act]]
+  ];
+  const opts=trapOpts(c,i),missing=c.traps.filter(t=>!a.traps.includes(t)),wrong=a.traps.filter(t=>!c.traps.includes(t));
+  const trapOk=missing.length===0&&wrong.length===0;
+  items.push(['Jebakan kasus',trapOk,c.traps.map(t=>TRAP[t]).join(' | ')]);
+  const ok=items.every(x=>x[1]);
+  S.res[i]={ok:grade?ok:(S.res[i]&&S.res[i].ok)||false,grade,items,missing,wrong,shown:true};
+  if(!grade&&!S.res[i].items)S.res[i].items=items;
+  persist();drawGrid();$('out').innerHTML=outHTML(c,i,S.res[i]);
+}
+function outHTML(c,i,res){
+  const r=c.r;
+  const rows=res.grade?`<div class="res" style="margin-top:12px">${res.items.map(x=>`<div class="row"><div>${x[0]}<small>Jawaban benar: ${x[2]}</small></div><span class="pill ${x[1]?'good':'bad'}">${x[1]?'Benar':'Periksa'}</span></div>`).join('')}</div>${res.missing.length?`<div class="note w">Terlewat: ${res.missing.map(t=>TRAP[t]).join(' ')}</div>`:''}${res.wrong.length?`<div class="note w">Dicentang tapi tidak ada di kasus ini: ${res.wrong.map(t=>TRAP[t]).join(' ')}</div>`:''}<p style="margin:10px 0 0"><span class="pill ${res.ok?'good':'warn'}">${res.ok?'Semua benar':'Belum semua benar, coba lagi atau baca pembahasan'}</span></p>`:'';
+  const W=[];
+  W.push(`Jumlahkan baris BOQ (harga net × qty): <span class="mono">USD ${nf(r.usd)}</span>${Math.abs(r.docTotal-r.usd)>0.001?`. Grand total dokumen USD ${nf(r.docTotal)} <b>salah</b>, pakai jumlah baris.`:''}`);
+  W.push(`COGS dasar = USD ${nf(r.usd)} × ${nf(c.kurs,0)} = <span class="mono">${rp2(r.cogs)}</span>${c.kursOld?` (dengan rate lama ${nf(c.kursOld,0)} COGS hanya ${rp(r.usd*c.kursOld)} dan marginnya tampak sehat)`:''}.`);
+  W.push(c.ppn==='totalOnly'?`Revenue = total PO ${rp2(r.total)} ÷ 1,11 = <span class="mono">${rp2(r.sub)}</span> (sebelum pajak).`:`Revenue sebelum pajak = Sub Total PO <span class="mono">${rp2(r.sub)}</span>. Total PO ${rp2(r.total)} sudah termasuk PPN, jangan dipakai.`);
+  if(c.poMult)W.push(`Quotation ${rp2(r.quo)} berbeda dari PO ${rp2(r.sub)}. Minta partner merevisi PO atau konfirmasi persetujuan harga ke leader. Margin dihitung dari nilai PO.`);
+  if(c.fl.svs)W.push(`SVS: revenue = ${rp2(r.sub)} × 0,84 = <span class="mono">${rp2(r.revNet)}</span>.`);
+  if(c.fl.cof)W.push(`CoF = 1% × ${rp2(r.cogs)} = ${rp2(r.cof)}, satu kali saja.`);
+  if(c.fl.inst)W.push(`Internal services ${c.fl.inst}% × ${rp2(r.sub)} = ${rp2(r.inst)}. Koordinasi dengan ko Ernest dan isi PID Installation = Yes.`);
+  W.push(`GP = ${rp2(r.revNet)} − ${rp2(r.cogs)}${r.cof?' − '+rp2(r.cof):''}${r.inst?' − '+rp2(r.inst):''} = <span class="mono">${rp2(r.gp)}</span>. Margin = <span class="mono">${nf(r.m)}%</span> (${r.healthy?'sehat':'tidak sehat'}).`);
+  W.push(`Jalur review: ${ROUTES[r.route]}.`);
+  W.push(`Order: ${ACTS[r.act]}.`);
+  if(c.boqDate)W.push(`BOQ bertanggal ${c.boqDate} dan berlaku 2 minggu, jadi sudah kedaluwarsa. Minta BOQ baru ke Sangfor sebelum lanjut.`);
+  if(c.traps.includes('two_prod'))W.push('Di SINTA, tambahkan dua produk lewat Add Product (HIN Sangfor - IAM dan HIN Sangfor - NGAF). Apakah costsheet harus dipisah per Product Type belum dikonfirmasi, tanyakan ke senior.');
+  return `${rows}<details style="margin-top:12px" ${res.grade?'':'open'}><summary style="cursor:pointer;font-weight:600">Pembahasan langkah demi langkah</summary><div class="work"><ol>${W.map(w=>`<li>${w}</li>`).join('')}</ol></div></details>`;
+}
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.cb');if(!b)return;if(S.ans[S.cur])readAns();S.cur=+b.dataset.i;persist();drawGrid();view();});
+$('rnd').onclick=()=>{const left=CASES.map((_,i)=>i).filter(i=>!(S.res[i]&&S.res[i].ok));const p=left.length?left:CASES.map((_,i)=>i);S.cur=p[Math.floor(Math.random()*p.length)];persist();drawGrid();view()};
+document.addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('a-')||e.target.id&&e.target.id.startsWith('t-')){readAns();persist()}});
+document.addEventListener('change',e=>{if(e.target.id&&(e.target.id.startsWith('a-')||e.target.id.startsWith('t-'))){readAns();persist()}});
+function start(d){
+  let saved=(d&&d.ans)?d:null;
+  if(!saved){try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}}
+  if(saved&&saved.ans)S=Object.assign(S,saved);
+  if(!(S.cur>=0&&S.cur<CASES.length))S.cur=0;
+  drawGrid();view();
+}
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>

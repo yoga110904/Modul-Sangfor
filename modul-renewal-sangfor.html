@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul renewal Sangfor</title>
+<meta name="claude:search" content="Modul belajar interaktif untuk proses renewal penjualan produk Sangfor, berbahasa Indonesia. Berisi langkah step by step dengan titik review atasan, penjelasan SINTA dan SICTI, contoh kasus renewal IAG lengkap dengan angka, pengecek kesesuaian nominal, glosarium, kalkulator margin, aturan pembayaran, dan kuis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Bricolage+Grotesque:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: kolom tunggal 860px, nav sticky di atas, tiap bab satu blok dengan nomor bab di kiri judul */
+:root{
+  --bg:#f5f6f4; --surface:#ffffff; --ink:#1c2420; --muted:#5b6a62; --line:#d9dfda;
+  --accent:#0f6b5c; --accent-soft:#dff0ec;
+  --warn:#9a5b00; --warn-soft:#fbefd6; --bad:#a3302a; --bad-soft:#f8e1de; --good:#1d7a3f; --good-soft:#dcf1e3;
+  --gate:#5a3d9a; --gate-soft:#ebe4f8;
+  --f-display:'Bricolage Grotesque','IBM Plex Sans',system-ui,sans-serif;
+  --f-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121715; --surface:#1a211e; --ink:#e6ece8; --muted:#9baba3; --line:#2e3a35;
+  --accent:#4cc3ab; --accent-soft:#17332d;
+  --warn:#e3b05a; --warn-soft:#3a2d12; --bad:#ef8a82; --bad-soft:#3d1c19; --good:#6fd394; --good-soft:#15331f;
+  --gate:#b9a2ee; --gate-soft:#2a2144; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#121715; --surface:#1a211e; --ink:#e6ece8; --muted:#9baba3; --line:#2e3a35;
+  --accent:#4cc3ab; --accent-soft:#17332d;
+  --warn:#e3b05a; --warn-soft:#3a2d12; --bad:#ef8a82; --bad-soft:#3d1c19; --good:#6fd394; --good-soft:#15331f;
+  --gate:#b9a2ee; --gate-soft:#2a2144; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header.top{padding:40px 0 20px}
+header.top p.k{font:500 13px var(--f-mono);color:var(--accent);margin:0 0 8px;letter-spacing:.02em}
+h1{font:700 clamp(30px,5vw,44px)/1.1 var(--f-display);margin:0 0 12px;text-wrap:balance}
+header.top p.lead{color:var(--muted);max-width:62ch;margin:0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:14px;padding:6px 10px;border-radius:6px}
+nav a:hover{background:var(--accent-soft);color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{padding:40px 0 8px}
+h2{font:700 26px/1.2 var(--f-display);margin:0 0 6px;display:flex;gap:12px;align-items:baseline;text-wrap:balance}
+h2 .n{font:500 14px var(--f-mono);color:var(--accent)}
+h3{font:600 17px var(--f-body);margin:24px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.sub{color:var(--muted);margin-bottom:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px}
+.note{border-left:3px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 6px 6px 0;margin:12px 0;font-size:15px;max-width:68ch}
+.note.info{border-color:var(--accent);background:var(--accent-soft)}
+.note b{font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.92em}
+.tag{display:inline-block;font:500 12px var(--f-mono);padding:2px 7px;border-radius:4px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.w{background:var(--warn-soft);color:var(--warn)}
+.tag.g{background:var(--gate-soft);color:var(--gate)}
+/* alur */
+ol.flow{list-style:none;margin:0;padding:0;display:grid;gap:0}
+ol.flow li{display:grid;grid-template-columns:44px 1fr;gap:12px;position:relative;padding-bottom:18px}
+ol.flow li:not(:last-child)::before{content:"";position:absolute;left:21px;top:40px;bottom:0;width:2px;background:var(--line)}
+ol.flow .dot{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:600 15px var(--f-mono)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) ol.flow .dot{color:#06201a}}
+:root[data-theme="dark"] ol.flow .dot{color:#06201a}
+ol.flow h4{margin:2px 0 4px;font:600 16px var(--f-body)}
+ol.flow p{margin:0 0 6px;font-size:15px}
+.sys{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px}
+.chain span.b{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-weight:500}
+.chain span.a{color:var(--muted)}
+/* tabel */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--f-mono);color:var(--muted);background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--f-mono);font-size:14px;white-space:nowrap}
+/* glosarium */
+.search{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;margin-bottom:12px}
+dl.gl{margin:0;display:grid;gap:8px}
+dl.gl div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;grid-template-columns:150px 1fr;gap:4px 16px}
+dl.gl dt{font:600 15px var(--f-mono);color:var(--accent)}
+dl.gl dd{margin:0;font-size:15px}
+dl.gl dd small{display:block;color:var(--muted);margin-top:2px}
+@media(max-width:560px){dl.gl div{grid-template-columns:1fr}}
+/* form */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:700px){.calc{grid-template-columns:1fr}}
+.field{display:grid;gap:4px;margin-bottom:12px}
+.field label{font-size:14px;font-weight:500}
+.field small{color:var(--muted);font-size:13px}
+.field input[type=number],.field select{padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-variant-numeric:tabular-nums;width:100%}
+.chk{display:flex;gap:8px;align-items:flex-start;margin-bottom:12px;font-size:15px}
+.chk input{margin-top:5px;accent-color:var(--accent)}
+.res{display:grid;gap:0}
+.res .r{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.res .r span:last-child{font-variant-numeric:tabular-nums;font-family:var(--f-mono);text-align:right}
+.res .r.t{border-bottom:2px solid var(--ink);font-weight:600}
+.big{font:700 34px var(--f-display);font-variant-numeric:tabular-nums;margin:6px 0 2px}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill.good{background:var(--good-soft);color:var(--good)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+ul.appr{margin:8px 0 0;padding-left:20px;font-size:15px}
+button.act{font:inherit;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;margin-bottom:14px}
+button.act:hover{background:var(--accent-soft)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.two{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:700px){.three,.two{grid-template-columns:1fr}}
+.three .card h4,.two .card h4{margin:0 0 6px;font:600 15px var(--f-mono);color:var(--accent)}
+.three .card p,.two .card p{font-size:15px;margin:0 0 6px}
+.two .card ul{margin:0;padding-left:18px;font-size:15px}
+/* langkah */
+.phase{font:600 13px var(--f-mono);color:var(--accent);margin:28px 0 8px;letter-spacing:.02em}
+ul.cl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ul.cl li label{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;cursor:pointer;font-size:15px}
+ul.cl input{margin-top:5px;accent-color:var(--accent);flex:none}
+ul.cl input:checked+span .st{color:var(--muted);text-decoration:line-through}
+ul.cl .st{font-weight:600;display:block}
+ul.cl .dt{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+ul.cl .tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.prog{font:500 13px var(--f-mono);color:var(--muted);margin:8px 0}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+/* kuis */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:12px}
+.q p.qt{font-weight:600;margin-bottom:10px}
+.q .opts{display:grid;gap:6px}
+.q button.o{text-align:left;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.q button.o:hover:not(:disabled){border-color:var(--accent)}
+.q button.o.ok{background:var(--good-soft);border-color:var(--good)}
+.q button.o.no{background:var(--bad-soft);border-color:var(--bad)}
+.q .fb{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.score{font:600 15px var(--f-mono);margin:12px 0}
+button.reset{font:inherit;padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
+ol.cf{padding-left:20px;max-width:68ch}
+ol.cf li{margin-bottom:8px}
+details.scr{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-bottom:8px;padding:0 14px 8px}
+details.scr summary{cursor:pointer;padding:12px 0;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+details.scr .tw{margin-bottom:6px}
+.recon .row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.recon .row small{display:block;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <p class="k">PT HELIOS · SALES OPERATIONS · SANGFOR</p>
+  <h1>Modul renewal Sangfor</h1>
+  <p class="lead">Panduan belajar dari catatan tulisan tangan Anda dan satu contoh renewal asli (IAG52, satu partner, satu end user). Ada urutan kerja dengan titik review atasan, penjelasan SINTA dan SICTI, pengecek kesesuaian nominal, dan kalkulator margin.</p>
+  <div class="note info"><b>Latihan langsung:</b> buka <a href="https://claude.ai/artifact/HJj7ohnF3rsFnr8GPJzUQB">Simulasi renewal Sangfor</a>. Isinya kalkulasi, pipeline, PID, CSV, costsheet, dan inbox draf email di tiap tahap.</div>
+  <div class="note"><b>Baca ini dulu.</b> Layar SINTA dan SICTI di bab 03 diambil dari screenshot Anda. Bagian yang belum ada screenshot-nya saya tandai. Singkatan yang tidak dijelaskan saya tandai <span class="tag w">konfirmasi</span> dan kumpulkan di bab terakhir.</div>
+</header>
+</div>
+<nav><div class="wrap">
+  <a href="#alur">Alur</a><a href="#langkah">Step by step</a><a href="#sistem">SINTA &amp; SICTI</a><a href="#contoh">Contoh kasus</a><a href="#cocok">Cek nominal</a><a href="#review">Review</a><a href="#istilah">Istilah</a><a href="#produk">Produk</a><a href="#boq">BOQ</a><a href="#hitung">Kalkulator</a><a href="#bayar">Pembayaran</a><a href="#kuis">Kuis</a><a href="#tanya">Tanya senior</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="alur">
+  <h2><span class="n">01</span>Gambaran besar</h2>
+  <p class="sub">Rantai penjualan, lalu delapan tahap kerja. Detail tiap langkah ada di bab 02.</p>
+  <div class="chain" aria-label="Rantai penjualan"><span class="b">Sangfor</span><span class="a">→</span><span class="b">HIN (Helios)</span><span class="a">→</span><span class="b">Partner (BP)</span><span class="a">→</span><span class="b">End user (EU)</span></div>
+  <p class="sub">Dalam contoh: partner adalah PT Datanet Sistem Integrasi, end user adalah PT Asmin Koalindo Tuhup. Harga yang Anda hitung adalah harga ke partner, bukan ke end user.</p>
+  <ol class="flow">
+    <li><div class="dot">1</div><div><h4>Cari renewal yang jatuh tempo</h4><p>Lisensi yang habis dalam 3 bulan ke depan.</p></div></li>
+    <li><div class="dot">2</div><div><h4>Minta BOQ ke Sangfor, hitung kalkulasi</h4><p>BOQ berisi harga beli kita dalam USD.</p></div></li>
+    <li><div class="dot">3</div><div><h4>Buat pipeline di SINTA, kirim quotation</h4><p>Nominal revenue dan GP masuk di sini.</p><div class="sys"><span class="tag">SINTA</span></div></div></li>
+    <li><div class="dot">4</div><div><h4>Terima PO partner, pindahkan project ke Ongoing</h4><p>Setelah itu PID baru bisa dibuat.</p><div class="sys"><span class="tag">SINTA</span></div></div></li>
+    <li><div class="dot">5</div><div><h4>Buat PID dan costsheet</h4><p>Cek kurs, upload CSV, hasilnya costsheet.</p><div class="sys"><span class="tag">SICTI</span></div></div></li>
+    <li><div class="dot">6</div><div><h4>Review dan approval</h4><p>Leader, Manager, GM, BOD, Presdir sesuai situasinya (bab 06).</p></div></li>
+    <li><div class="dot">7</div><div><h4>Generate SO, cek pembayaran, order ke Sangfor</h4><p>Lisensi tidak dilepas sebelum partner bayar.</p></div></li>
+    <li><div class="dot">8</div><div><h4>Delivery, tagih, tutup</h4><p>Pastikan nominal SINTA dan SICTI sama.</p></div></li>
+  </ol>
+</section>
+
+<section id="langkah">
+  <h2><span class="n">02</span>Step by step lengkap</h2>
+  <p class="sub">Centang sambil bekerja. Centangan tersimpan di browser ini. Label ungu menandai saat Anda harus minta review.</p>
+  <div class="bar"><i id="stepbar"></i></div>
+  <p class="prog" id="stepprog"></p>
+  <div id="steps"></div>
+  <button class="reset" id="stepreset" type="button">Kosongkan semua centang</button>
+  <div class="note"><b>Urutan dasar</b> mengikuti catatan Anda. Rinciannya (misalnya isi CSV dan tanda tangan costsheet) saya lengkapi dari file contoh. Kalau urutan di kantor berbeda, ikuti senior dan beri tahu saya supaya saya ubah.</div>
+</section>
+
+<section id="sistem">
+  <h2><span class="n">03</span>Panduan layar SINTA dan SICTI</h2>
+  <p class="sub">Disusun dari 10 screenshot Anda. Buka tiap layar untuk melihat isinya. Kolom "Contoh / sumber" berisi nilai dari kasus Asmin atau saran saya, bukan aturan sistem.</p>
+  <div class="note info"><b>Urutan antar sistem:</b> SINTA (buat pipeline) → SICTI PID Registration (tarik pipeline lewat Pipeline Search) → SICTI Create Cost Sheet (pilih PID, upload CSV) → approval → Generate SO.</div>
+
+  <h3>SINTA</h3>
+  <details class="scr" open><summary>Create Pipeline · langkah 1 Information <span class="tag">Sales → Pipeline</span></summary>
+  <div class="tw"><table>
+    <thead><tr><th>Field</th><th>Contoh / sumber</th></tr></thead>
+    <tbody>
+      <tr><td>Create Pipeline For</td><td>Helios Informatika Nusantara</td></tr>
+      <tr><td>Project Name</td><td>Renewal Sangfor - IAG52 for Asmin Koalindo (Exp: 11 Jan 2027)</td></tr>
+      <tr><td>Est Delivery (DD-MM-YYYY)</td><td>Kita yang atur, sekitar 3 minggu dari hari pipeline dibuat</td></tr>
+      <tr><td>Source Of Information, Pipeline Type, Probability, Principal Reg, Competition Status</td><td>Pilih dari daftar <span class="tag w">pilihan untuk renewal belum diketahui</span></td></tr>
+      <tr><td>Pipeline Runrate</td><td>Kotak centang <span class="tag w">konfirmasi</span></td></tr>
+      <tr><td>Focus / Geo / Mid Market</td><td>Centang bila berlaku. Di contoh Asmin, GEO dan Midmarket = NO</td></tr>
+      <tr><td>PIC, Presales (Yes/No)</td><td>PIC = Anda. Contoh Asmin: Presales YES</td></tr>
+      <tr><td>PID</td><td>Kolom abu-abu, kosong saat pipeline baru</td></tr>
+      <tr><td>Currency (Rp) dan Currency References (IDR/USD)</td><td>Rate harian, misal 18.616,00 di layar. Asmin memakai 18.579</td></tr>
+    </tbody>
+  </table></div></details>
+
+  <details class="scr"><summary>Create Pipeline · langkah 2 Product Detail <span class="tag">Nominal ada di sini</span></summary>
+  <div class="tw"><table>
+    <thead><tr><th>Field</th><th>Contoh Asmin</th></tr></thead>
+    <tbody>
+      <tr><td>Product</td><td>HIN Sangfor - IAM</td></tr>
+      <tr><td>Est Rev Subtotal (Rp)</td><td class="num">31.607.231,50 (harga partner, sebelum pajak)</td></tr>
+      <tr><td>Est Rev Subtotal ($)</td><td class="num">1.701,23 (abu-abu, terhitung dari Rp ÷ rate 18.579)</td></tr>
+      <tr><td>Est GP Subtotal (Rp)</td><td class="num">5.061.370,51</td></tr>
+      <tr><td>Est GP Subtotal ($)</td><td class="num">272,43 (terhitung)</td></tr>
+      <tr><td>PIC Product, Description</td><td>PIC Anda. Description boleh kosong</td></tr>
+      <tr><td>Total Revenue, Total GP</td><td>Otomatis menjumlah semua produk (tombol Add Product untuk produk lain)</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:10px;font-size:15px">Angka Rp di sini sama persis dengan Total Sales dan GP Net di costsheet. Nilai USD di layar adalah hasil bagi dengan rate, jadi 1.701,23 bukan harga beli. Harga beli (COGS) USD 1.428,81 hanya ada di BOQ dan costsheet.</p></details>
+
+  <details class="scr"><summary>Create Pipeline · langkah 3 Company Partner</summary>
+  <div class="tw"><table>
+    <thead><tr><th>Field</th><th>Contoh / sumber</th></tr></thead>
+    <tbody>
+      <tr><td>PIC TAM</td><td>Pilih dari daftar (kosong di contoh)</td></tr>
+      <tr><td>PIC Channel</td><td>Pilih dari daftar (kosong di contoh)</td></tr>
+      <tr><td>End User: type Company + nama</td><td>Asmin Koalindo Tuhup</td></tr>
+      <tr><td>End User: Contact Name, Phone</td><td>Boleh kosong. Aturan catatan: contact information hanya Presales</td></tr>
+      <tr><td>Business Partner (tombol Winner BP)</td><td>Datanet Sistem Integrasi, beserta contact dan telepon partner. Kalau partner belum ada: Retail and user</td></tr>
+    </tbody>
+  </table></div></details>
+
+  <details class="scr"><summary>Update Pipeline · status dan Request to Update</summary>
+  <p style="margin:10px 0 8px">Bar status: <b>Entry → OnGoing → PO Received → Delivered</b>, dengan cabang Lose dan Deleted. Layar Update Pipeline punya 3 tab: Project Profile, Status Update, Request to Update.</p>
+  <p style="margin:0 0 8px">Tab <b>Request to Update</b> adalah kolom pesan. Contoh di screenshot: Anda mengirim pesan "Dear Kak Sisi, please move PO. Thank You." ke Sitti Rizkiawati (kak Sisi) pada 16 Des 2026 pukul 14.24, dan pipeline Asmin berstatus PO Received.</p>
+  <div class="note">Catatan tulisan tangan Anda menyebut "Move PO ke kak via", sedangkan screenshot menunjukkan permintaan move PO dikirim ke kak Sisi. Kemungkinan keduanya peran berbeda <span class="tag w">konfirmasi</span>. Langkah 4 Other dilewati karena hanya berisi tombol Request to Update. Langkah 5 Summary hanya ringkasan isian.</div></details>
+
+  <h3>SICTI</h3>
+  <details class="scr"><summary>PID Registration <span class="tag">Purchasing → Transaction → PID Registration</span></summary>
+  <div class="tw"><table>
+    <thead><tr><th>Field (tanda * wajib)</th><th>Contoh / sumber</th></tr></thead>
+    <tbody>
+      <tr><td>Main Company*</td><td>Helios Informatika Nusantara (terisi)</td></tr>
+      <tr><td>PID Type* dan tombol Pipeline Search</td><td>PID Sales - PID for selling product. Klik Pipeline Search untuk menarik project dari SINTA</td></tr>
+      <tr><td>Project Name*, PIC*, PIC Role*, Business Partner*</td><td>Terisi dari pipeline, kecuali PIC Role (pilih)</td></tr>
+      <tr><td>Upload PO BP*, Upload Quotation*</td><td>PDF PO partner dan quotation. Di list PID kolomnya "Att PO BP" dan "Att Quotation" (Yes/No)</td></tr>
+      <tr><td>Installation*</td><td>YES bila ada instalasi (internal services, koordinasi ko Ernest)</td></tr>
+      <tr><td>Recurring*, Payment Type*</td><td>Pilih dari daftar <span class="tag w">pilihan untuk renewal belum diketahui</span></td></tr>
+      <tr><td>PO Number From BP*, PO Date*, Receive PO Date*</td><td>PO/DSI/12/26/0276, 15 Des 2026, tanggal PO diterima</td></tr>
+      <tr><td>COF External (Day(s))</td><td>Kolom hari untuk CoF. Isinya aturan belum diketahui <span class="tag w">konfirmasi</span></td></tr>
+      <tr><td>Currency</td><td>IDR</td></tr>
+      <tr><td>Term of Payment (tombol +): Type, Percentage, Amount, Days, Category, Est. Invoice Date</td><td>Contoh: 100% 30 days After Delivery</td></tr>
+      <tr><td>Product Name, Est Revenue</td><td>Terbawa dari pipeline. Harus sama dengan SINTA</td></tr>
+    </tbody>
+  </table></div></details>
+
+  <details class="scr"><summary>List of PID</summary>
+  <p style="margin:10px 0 8px">Kolom penting: Project PID (contoh HIN/26.2216), PO Number, Att PO BP, Att Quotation, Business Partner, <b>PO Total Before Tax</b>, PIC, PO Date, Payment Term (contoh "100% 45 days After Delivery", "100% Before Delivery"), Status Approval PID. Cari lewat PID, Business Partner, atau PO Number. Tombol hijau Create PID ada di kanan atas.</p>
+  <p style="margin:0 0 8px">Perhatikan "PO Total Before Tax": sistem sendiri memakai nilai sebelum pajak, sama dengan aturan Revenue di SINTA.</p></details>
+
+  <details class="scr"><summary>Create Cost Sheet <span class="tag">Costsheet → Create Cost Sheet</span></summary>
+  <h3 style="margin-top:12px">Header</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Field</th><th>Catatan</th></tr></thead>
+    <tbody>
+      <tr><td>Company*, Product Type*</td><td>HIN dan HIN - Sangfor MCS (nilai di screenshot) <span class="tag w">konfirmasi untuk renewal IAG</span></td></tr>
+      <tr><td>Est Payment (days)</td><td>Hari pembayaran</td></tr>
+      <tr><td>Spot Rate, Forward Rate</td><td>Rate harian. Layar 17 Des: 18.616. Costsheet Asmin 16 Des: sekitar 18.579. Rate berubah tiap hari, jadi pakai rate yang tampil saat Anda membuat costsheet</td></tr>
+      <tr><td>Cost Sheet Date*, COGS Currency</td><td>Tanggal hari ini, USD</td></tr>
+      <tr><td>CSV Format, Browse .csv Format</td><td>Pilih Template-Upload, lalu unggah file CSV. Link "Download csv format for upload" mengunduh templatenya</td></tr>
+      <tr><td>Recurring, Rent</td><td>Kotak centang, kosong di contoh</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Tiga tab</h3>
+  <ul class="cf" style="margin:0 0 8px">
+    <li><b>Cost Planning:</b> isinya sama dengan All Cost Planning.</li>
+    <li><b>All Cost Planning (Material List):</b> daftar baris dari CSV dengan kolom Group, Type, Code, Rate, Material Name, Qty, Service, List Price IDR, Subtotal IDR. Cek jumlah item dan Totals. Tombol: Set Group, Reset Group, <b>+ SVS</b>, Refresh, Delete. Tombol + SVS adalah tempat menambah SVS <span class="tag w">konfirmasi cara pakai</span>. Centang "Show usd Value" untuk melihat nilai USD.</li>
+    <li><b>General Information:</b> CS Description*, Est. Payment*, Est. Installation, Quotation No., Project ID* (cari PID), TOP for BP, Payment Type, PO from BP, Project Name, PIC, Initiator, COF External, PO Dummy, kotak <b>Generate SO</b> (kode muncul di Generate SO Code), serta kontak: BP*, PIC BP, Presales, End User*, PIC EU, dan centang Major BP, Presales, PDF, Rebate, Promo, Special Bid, Major EU, GEO, Midmarket.</li>
+  </ul>
+  <p style="font-size:15px;margin:0 0 8px"><b>Related Representative</b> (tab General Information): Product, Leader, Manager, Director, General Manager. Inilah rantai reviewer costsheet.</p></details>
+
+  <details class="scr"><summary>List of Cost Sheet dan Tracking Project</summary>
+  <p style="margin:10px 0 8px"><b>List of Cost Sheet:</b> filter Tran Code, Project ID, Description, Final Approval, Recurring, Status PID. Kolom Current Approval (Staff sampai Final), Final Approval (Yes/No), Approval Account, Final Approval Date, Status PID (Not Approved / Approved). Costsheet Asmin CS/26-12-16/18348 sudah Final, Final Approval Yes pada 17-DEC-26, Status PID Approved, Project ID HIN/26.2216.</p>
+  <p style="margin:0 0 8px"><b>Tracking Project</b> (Home): cari PID lalu lihat alur <b>Cost Sheet → Delivery Request → Delivery → Invoice</b>, dan jalur <b>Purchase Order → Receiving</b>. Info di atas: Recognized Date, Recurring, Multi Year, Locked, Installation. Tab lain: Dashboard SICTI, Tracking Runrate, Dashboard Runrate.</p></details>
+
+  <h3>Nominal yang harus sama</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Angka</th><th>SINTA</th><th>SICTI (costsheet)</th><th>Dokumen lain</th></tr></thead>
+    <tbody>
+      <tr><td>Revenue</td><td>Est Rev Subtotal (Rp) = Total Revenue</td><td>Total Sales (L19), Est Revenue di PID</td><td>Quotation "Total Exc Tax", subtotal PO partner, PO Total Before Tax</td></tr>
+      <tr><td>GP</td><td>Est GP Subtotal (Rp) = Total GP</td><td>GP Net (P19)</td><td>File kalkulasi (hanya perkiraan awal)</td></tr>
+      <tr><td>COGS</td><td>Turunan: Revenue − GP</td><td>Total COGS (I19)</td><td>BOQ Sangfor (USD) × rate SICTI</td></tr>
+      <tr><td>Rate</td><td>Rate di Pipeline Product (Rp 18.579)</td><td>Spot/Forward Rate</td><td>Kalkulasi awal (18.600)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note info"><b>Selalu pakai angka sebelum pajak.</b> Total PO partner di contoh Rp35.084.026,5 sudah termasuk PPN. Yang masuk SINTA adalah Rp31.607.231,5 (subtotal). Cek dengan bab 05.</div>
+  <div class="note"><b>Angka kalkulasi awal bisa berbeda dari costsheet.</b> File kalkulasi memakai kurs 18.600 (margin 15,92%), costsheet memakai rate SICTI 18.579 (margin 16,01%). Yang berlaku adalah costsheet, dan SINTA Asmin memang sudah memakai angka costsheet.</div>
+</section>
+<section id="contoh">
+  <h2><span class="n">04</span>Contoh kasus: renewal IAG52 Asmin Koalindo</h2>
+  <p class="sub">Satu renewal dari awal sampai costsheet, dibaca dari 6 file di folder contoh Anda.</p>
+
+  <h3>Urutan dokumen</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Tanggal</th><th>Dokumen</th><th>Isi penting</th></tr></thead>
+    <tbody>
+      <tr><td class="num">–</td><td>BOQ Sangfor (xlsx/PDF)</td><td>3 baris, grand total USD 1.428,82, berlaku 2 minggu</td></tr>
+      <tr><td class="num">–</td><td>kalkulasi.xlsx</td><td>COGS = USD × 18.600, BP Price 31.607.231,5, margin 15,92%</td></tr>
+      <tr><td class="num">8 Des 2026</td><td>Quotation Helios → Datanet</td><td>Total exc tax Rp31.607.231,5, ToP 30 hari setelah delivery, berlaku sampai 22 Des</td></tr>
+      <tr><td class="num">15 Des 2026</td><td>PO Datanet → Helios</td><td>Subtotal Rp31.607.231,5 + PPN 12% = Rp35.084.026,5, Net 30 days</td></tr>
+      <tr><td class="num">16 Des 2026</td><td>Costsheet + CSV</td><td>GP Net Rp5.061.370,51 (16,01%)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Membaca kode part di BOQ</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Kode</th><th>Arti</th><th>Jenis</th><th class="num">USD</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">ESS-IAG52-1Y</td><td>Essential Bundle, lisensi fitur IAG52 selama 1 tahun</td><td><span class="tag">Software</span></td><td class="num">1.020,67</td></tr>
+      <tr><td class="mono">STS-IAG52-1Y</td><td>Software and Technical Support, 1 tahun</td><td><span class="tag">Service</span></td><td class="num">204,07</td></tr>
+      <tr><td class="mono">HRTF-IAG52-1Y</td><td>Return To Factory, dukungan hardware (perangkat dikirim balik ke pabrik), 1 tahun</td><td><span class="tag">Service</span></td><td class="num">204,07</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:10px;font-size:15px">Pola kode: <b>jenis-model-masa</b>. "IAG52" adalah modelnya (IAG5200-AC-I), "1Y" adalah masa 1 tahun. Ketiganya renewal, tidak ada perangkat baru. Ini contoh nyata catatan Anda: IAG punya hardware, tapi yang diperpanjang hanya lisensi dan dukungannya.</p>
+
+  <h3>Dari BOQ ke costsheet</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Baris</th><th class="num">COGS (Rp)</th><th class="num">Sales (Rp)</th><th class="num">GP (Rp)</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">ESS-IAG52-1Y</td><td class="num">18.963.028</td><td class="num">22.578.617</td><td class="num">3.615.588,53</td></tr>
+      <tr><td class="mono">STS-IAG52-1Y</td><td class="num">3.791.416,53</td><td class="num">4.514.307,52</td><td class="num">722.890,99</td></tr>
+      <tr><td class="mono">HRTF-IAG52-1Y</td><td class="num">3.791.416,53</td><td class="num">4.514.307,52</td><td class="num">722.890,99</td></tr>
+      <tr><td><b>Total</b></td><td class="num">26.545.861</td><td class="num">31.607.231,5</td><td class="num">5.061.370,51</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:10px;font-size:13px;color:var(--muted)">COGS ESS dan total COGS saya hitung balik dari kolom yang terbaca (kolom aslinya tampil ####### karena sempit). Rate: Rp3.791.416,53 ÷ USD 204,07 ≈ 18.579.</p>
+
+  <h3>Hal yang bisa dipelajari dari contoh ini</h3>
+  <ol class="cf">
+    <li><b>Markup bukan margin.</b> Sales ÷ COGS = 1,1907, artinya markup 19,07% (ini angka di kolom Discount costsheet). Tapi GP ÷ Sales = 16,01%, itu margin. Persen GP selalu dihitung dari harga jual.</li>
+    <li><b>Costsheet membagi markup rata.</b> Ketiga baris dinaikkan 19,07% dari COGS-nya. Quotation ke partner hanya menampilkan total, dan PO partner menaruh seluruh harga di baris ESS, baris STS dan HRTF berharga 0. Totalnya sama, jadi tidak masalah.</li>
+    <li><b>Selisih satu sen di BOQ.</b> Grand total BOQ tertulis USD 1.428,82, padahal jumlah tiga baris 1.020,67 + 204,07 + 204,07 = 1.428,81. File kalkulasi memakai 1.428,82, costsheet memakai 1.428,81. Selalu jumlahkan sendiri barisnya.</li>
+    <li><b>Kurs menggeser margin.</b> Kurs 18.600 di kalkulasi memberi COGS Rp26.576.052, lebih tinggi Rp30.191 dari costsheet. Itu sebabnya kurs dicek di SICTI dulu.</li>
+    <li><b>Pajak.</b> PO memakai PPN 12% dengan DPP Rp28.973.295,54 (11/12 dari harga). Bandingkan dengan catatan Anda yang menyebut pajak 16% pada contingency/SVS <span class="tag w">konfirmasi</span>.</li>
+    <li><b>Tanggal.</b> Lisensi berakhir 11 Jan 2027 (ada di nama project), sedangkan Est. Delivery 31 Jan 2027. Est. Delivery adalah estimasi kita sendiri (sekitar 3 minggu untuk proses PO ke Sangfor), jadi selisih ini bukan salah input. Tetap perbarui pipeline setiap 2 minggu.</li>
+    <li><b>Beberapa kolom costsheet kosong:</b> Quotation No, PIC BP, PIC EU. Other Exp berisi "-" jadi CoF 1% tidak tampak dimasukkan di contoh ini, padahal ToP 30 hari setelah delivery. SICTI punya field "COF External" (hari) di form PID dan costsheet. Apakah CoF dicatat di sana atau cukup di kalkulasi <span class="tag w">konfirmasi</span>.</li>
+    <li><b>Format CSV</b> (template "SICTI Upload"): kolom PART NO, DESCRIPTION, QTY, PRICE (USD), NET PRICE, SUBTOTAL NET PRICE, dan opsi SERIAL, GROUP, HEADER, MES. Tiga baris, tanpa diskon.</li>
+  </ol>
+
+  <h3>Isi header costsheet</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Field</th><th>Isi di contoh</th></tr></thead>
+    <tbody>
+      <tr><td>Project Name</td><td>Renewal Sangfor - IAG52 for Asmin Koalindo (Exp: 11 Jan 2027)</td></tr>
+      <tr><td>BP Name / EU Name</td><td>Datanet Sistem Integrasi / Asmin Koalindo Tuhup</td></tr>
+      <tr><td>PO BP No</td><td>PO/DSI/12/26/0276</td></tr>
+      <tr><td>TOP</td><td>100% 30 days After Delivery</td></tr>
+      <tr><td>BP Group / EU Group</td><td>FSI / Oil &amp; Mining</td></tr>
+      <tr><td>Est. Delivery / Est. Installation</td><td>31-JAN-27 / 16-DEC-26</td></tr>
+      <tr><td>Presales</td><td>YES</td></tr>
+      <tr><td>Major BP, TAM EU, Special Bid, GEO, Midmarket, PDF and CTI Reward, Rebate, Promo</td><td>Semua NO</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="cocok">
+  <h2><span class="n">05</span>Cek kesesuaian nominal</h2>
+  <p class="sub">Isi angka dari tiap sumber. Angka awal adalah contoh Asmin. Angka SINTA diambil dari screenshot Pipeline Product Anda dan cocok dengan costsheet.</p>
+  <div class="calc">
+    <div class="card">
+      <div class="field"><label for="x-sr">SINTA: Revenue (Rp)</label><input id="x-sr" type="number" step="0.01" value="31607231.5"></div>
+      <div class="field"><label for="x-sg">SINTA: GP (Rp)</label><input id="x-sg" type="number" step="0.01" value="5061370.51"></div>
+      <div class="field"><label for="x-q">Quotation: Total exc tax (Rp)</label><input id="x-q" type="number" step="0.01" value="31607231.5"></div>
+      <div class="field"><label for="x-po">PO partner: Sub total sebelum PPN (Rp)</label><input id="x-po" type="number" step="0.01" value="31607231.5"></div>
+    </div>
+    <div class="card">
+      <div class="field"><label for="x-cs">Costsheet: Total Sales (Rp)</label><input id="x-cs" type="number" step="0.01" value="31607231.5"></div>
+      <div class="field"><label for="x-cc">Costsheet: Total COGS (Rp)</label><input id="x-cc" type="number" step="0.01" value="26545860.99"></div>
+      <div class="field"><label for="x-cg">Costsheet: GP Net (Rp)</label><input id="x-cg" type="number" step="0.01" value="5061370.51"></div>
+      <div class="field"><label for="x-usd">BOQ Sangfor: jumlah baris (USD)</label><input id="x-usd" type="number" step="0.01" value="1428.81"></div>
+      <div class="field"><label for="x-k">Rate SICTI/SINTA (Rp per USD)</label><input id="x-k" type="number" step="0.1" value="18579"></div>
+    </div>
+  </div>
+  <div class="card recon" id="recon" style="margin-top:12px"></div>
+</section>
+
+<section id="review">
+  <h2><span class="n">06</span>Kapan minta review siapa</h2>
+  <p class="sub">Gabungan catatan Anda dan blok tanda tangan di costsheet contoh.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Situasi</th><th>Reviewer</th><th>Cara</th></tr></thead>
+    <tbody>
+      <tr><td>Kalkulasi pertama, margin sehat, tanpa hitungan khusus</td><td><span class="tag g">Leader (kak Via)</span> CC <span class="tag g">Manager (ko Ernest)</span> <span class="tag g">GM (ci Vinlux)</span></td><td>Kirim kalkulasi ke leader</td></tr>
+      <tr><td>Ada MDF / Pcash</td><td><span class="tag g">Manager (ko Ernest)</span> dulu, lalu <span class="tag g">GM (ci Vinlux)</span></td><td>Format subjek: Approval Kalkulasi PID-…</td></tr>
+      <tr><td>Contingency / SVS (potongan pajak)</td><td><span class="tag g">GM (ci Vinlux)</span> dan <span class="tag g">Presdir (ci Pony)</span></td><td>Approval lewat email. SVS punya pajak sendiri 16%, jadi harga request × 0,84</td></tr>
+      <tr><td>Installation = Yes, ada internal services 15–20%</td><td>Koordinasi dengan ko Ernest (Manager)</td><td>Bukan approval. Saat membuat PID, isi PID Installation = YES</td></tr>
+      <tr><td>Costsheet final</td><td><span class="tag g">Leader</span> → <span class="tag g">Manager</span> → <span class="tag g">Director</span> → <span class="tag g">GM</span></td><td>Daftar Related Representative di SICTI. Cetakan costsheet menulis Director sebagai "Approved by BOD". Urutan persisnya <span class="tag w">konfirmasi</span></td></tr>
+      <tr><td>Request to Update (RTO)</td><td>kak Sisi</td><td>Diminta lewat SINTA, sebelum PID dibuat</td></tr>
+      <tr><td>Partner belum bayar</td><td>Leader (kak Via)</td><td>Eskalasi sebelum PO ke Sangfor atau memberi lisensi</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>Struktur:</b> Leader team = kak Via, Manager = ko Ernest, General Manager = ci Vinlux, Presdir = ci Pony. Di SICTI, Related Representative berisi Leader, Manager, Director (Royani), dan General Manager. "Approved by BOD" di cetakan costsheet adalah Director. Presdir hanya untuk SVS.</div>
+</section>
+
+<section id="istilah">
+  <h2><span class="n">07</span>Glosarium</h2>
+  <p class="sub">Ketik untuk mencari. Bertanda "konfirmasi" artinya arti di bawah adalah tebakan dari konteks.</p>
+  <input class="search" id="gsearch" type="search" placeholder="Cari istilah, misal GP, COGS, ESS, HRTF" aria-label="Cari istilah">
+  <dl class="gl" id="gl"></dl>
+</section>
+
+<section id="produk">
+  <h2><span class="n">08</span>Membedakan jenis produk</h2>
+  <p class="sub">Catatan Anda: "IAG ada hardware-nya. Yang perlu di-renewal: software license."</p>
+  <div class="tw"><table>
+    <thead><tr><th>Jenis</th><th>Tanda di BOQ</th><th>Yang di-renewal</th><th>Yang dicek</th></tr></thead>
+    <tbody>
+      <tr><td><b>Software license</b></td><td>Awalan <span class="mono">ESS-</span> (bundle), deskripsi memuat fitur dan "1 Year"</td><td>Periode lisensi</td><td>Tanggal berakhir lama, periode baru, jumlah unit</td></tr>
+      <tr><td><b>Support software</b></td><td><span class="mono">STS-</span>, "Software and Technical Support"</td><td>Dukungan teknis dan update</td><td>Masa sama dengan lisensi</td></tr>
+      <tr><td><b>Support hardware</b></td><td><span class="mono">HRTF-</span>, "Return To Factory"</td><td>Layanan kirim balik perangkat rusak</td><td>Model perangkat milik end user sesuai</td></tr>
+      <tr><td><b>Hardware baru</b></td><td>Nama model tanpa "1Y" atau periode</td><td>Bukan renewal</td><td>Jangan masuk pipeline renewal</td></tr>
+      <tr><td><b>Jasa internal</b></td><td>Tidak ada di BOQ Sangfor</td><td>Instalasi atau jasa Helios</td><td>PID Installation = Yes, internal services 15–20%</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note info">Awalan ESS/STS/HRTF dibaca dari satu contoh (IAG52). Produk Sangfor lain mungkin memakai awalan berbeda. Tambahkan contoh lain ke modul ini kalau Anda menemuinya.</div>
+</section>
+
+<section id="boq">
+  <h2><span class="n">09</span>Membaca BOQ dan quotation</h2>
+  <p class="sub">Dua BOQ yang sering tertukar.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Dokumen</th><th>Mata uang</th><th>Harga</th><th>Dikirim ke</th></tr></thead>
+    <tbody>
+      <tr><td>BOQ Sangfor (contoh: "BoQ of IAG52 Cost-For 1 Year")</td><td>USD</td><td>Harga beli kita, dasar COGS</td><td>Diterima dari Sangfor</td></tr>
+      <tr><td>Quotation Helios ke partner</td><td>IDR</td><td>Harga jual kita (Revenue), total sebelum pajak</td><td>Partner</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Urutan memeriksa tiap BOQ</h3>
+  <ul class="cl" id="boqcl"></ul>
+  <p class="prog" id="boqprog"></p>
+</section>
+
+<section id="hitung">
+  <h2><span class="n">10</span>Kalkulator kalkulasi PID</h2>
+  <p class="sub">Isi angka, lihat GP dan jalur approval. Angka awal hanya contoh.</p>
+  <button class="act" id="preset" type="button">Isi dengan contoh Asmin Koalindo</button>
+  <div class="calc">
+    <div class="card">
+      <div class="field"><label for="rev">Revenue (harga ke partner, Rp)</label>
+        <input id="rev" type="number" min="0" step="100000" value="100000000"></div>
+      <div class="field"><label for="cogs">COGS dasar (harga beli dari Sangfor, Rp)</label>
+        <input id="cogs" type="number" min="0" step="100000" value="92000000">
+        <small>USD di BOQ × kurs SICTI.</small></div>
+      <div class="chk"><input id="cof" type="checkbox" checked><label for="cof">Tambahkan CoF 1% dari COGS</label></div>
+      <div class="chk"><input id="cont" type="checkbox"><label for="cont">Ada contingency / SVS (potong pajak 16%)</label></div>
+      <p id="contwrap" style="font-size:14px;color:var(--muted)">SVS punya pajak sendiri 16%: harga request × 0,84.</p>
+      <div class="chk"><input id="inst" type="checkbox"><label for="inst">PID Installation = Yes (internal services)</label></div>
+      <div class="field" id="instwrap"><label for="instp">Internal services (%) <span class="tag w">dasar hitung belum jelas</span></label>
+        <input id="instp" type="number" min="0" max="100" step="1" value="15">
+        <small>Catatan: 15–20%, koordinasi dengan ko Ernest. Di sini dihitung dari Revenue.</small></div>
+      <div class="chk"><input id="mdf" type="checkbox"><label for="mdf">Ada MDF / semacam Pcash</label></div>
+      <div class="field"><label for="thr">Ambang margin sehat (%)</label>
+        <input id="thr" type="number" min="0" max="100" step="0.5" value="4">
+        <small>Catatan Anda: margin 3–4% tidak sehat, jadi di atas 4% dianggap sehat. Batas pasti belum dikonfirmasi.</small></div>
+    </div>
+    <div class="card">
+      <div class="res" id="res"></div>
+      <div id="verdict"></div>
+    </div>
+  </div>
+  <div class="note"><b>CoF (Cost of Fund)</b> = 1% untuk 1 bulan dari COGS. Catatan Anda: jangan dikali bulan berikutnya, langsung masukkan ke COGS. Kalkulator menambah 1% satu kali saja.</div>
+  <div class="note"><b>Bintang "3–4%"</b> di dekat "COGS harga kita" belum jelas artinya, jadi tidak dipakai.</div>
+</section>
+
+<section id="bayar">
+  <h2><span class="n">11</span>Pembayaran dan Terms</h2>
+  <p class="sub">Aturan utama: lisensi tidak dilepas sebelum partner bayar.</p>
+  <div class="three">
+    <div class="card"><h4>On PO</h4><p>Partner wajib sudah bayar, baru kita PO ke Sangfor.</p><p class="tag">Paling aman</p></div>
+    <div class="card"><h4>Before Delivery</h4><p>Boleh loading ke Sangfor, tapi cek dulu status partner: bayar OK.</p></div>
+    <div class="card"><h4>After Delivery</h4><p>Kita beri waktu ToP, misal 30 hari setelah delivery. Kita menalangi dulu, jadi CoF paling relevan.</p></div>
+  </div>
+  <div class="note info"><b>Di contoh Asmin:</b> quotation menulis "30 Days After Delivery", PO partner menulis "Net 30 days", costsheet menulis "100% 30 days After Delivery". Tiga kalimat itu tidak identik. Pastikan hitungan hari dimulai dari delivery atau dari invoice sebelum Anda memberi lisensi.</div>
+  <div class="note"><b>TOP</b> di catatan ditulis "Term of Partner" bernilai 30–45 hari, CBD, On-PO. Kemungkinan maksudnya Terms of Payment. CBD biasanya Cash Before Delivery <span class="tag w">konfirmasi</span>.</div>
+</section>
+
+<section id="kuis">
+  <h2><span class="n">12</span>Kuis cek pemahaman</h2>
+  <p class="sub">Klik jawaban. Penjelasan muncul setelah memilih.</p>
+  <div id="quiz"></div>
+  <p class="score" id="score"></p>
+  <button class="reset" id="qreset" type="button">Ulangi kuis</button>
+</section>
+
+<section id="tanya">
+  <h2><span class="n">13</span>Hal yang perlu dikonfirmasi ke senior</h2>
+  <p class="sub">Sisa pertanyaan setelah jawaban Anda. Yang sudah dijawab sudah masuk ke bab lain.</p>
+  <ol class="cf">
+    <li><b>Batas margin sehat</b> yang pasti. Dari catatan, 3–4% tidak sehat. Apakah di atas 4% sudah sehat.</li>
+    <li><b>CoF:</b> kapan field "COF External" (hari) diisi, dan kenapa Other Exp kosong di costsheet Asmin.</li>
+    <li><b>Move PO:</b> catatan menulis kak Via, screenshot menunjukkan pesan ke kak Sisi. Apakah dua peran berbeda.</li>
+    <li>Status pipeline yang dibutuhkan sebelum PID bisa dibuat: <b>OnGoing</b> atau <b>PO Received</b>.</li>
+    <li>Nilai yang dipilih untuk renewal di <b>Pipeline Type, Probability, Source Of Information, Principal Reg, Competition Status</b>, serta Recurring dan Payment Type di PID.</li>
+    <li><b>Product Type</b> di Create Cost Sheet untuk renewal IAG (di screenshot: HIN - Sangfor MCS).</li>
+    <li>Cara memakai tombol <b>+ SVS</b> di tab All Cost Planning.</li>
+    <li>Dasar hitung <b>internal services 15–20%</b>.</li>
+    <li>Arti <b>Special Bid, Midmarket, GEO, Focus, Double Book</b>.</li>
+    <li>Urutan persis approval costsheet (Leader, Manager, Director, GM) dan kapan Presdir ikut.</li>
+    <li>Screenshot layar <b>approval costsheet</b> (siapa dan urutannya) masih kurang.</li>
+  </ol>
+</section>
+</main>
+<footer><div class="wrap">Disusun dari catatan pribadi dan satu contoh kasus. Bukan kebijakan resmi Helios. Konfirmasi angka dan jalur approval ke atasan sebelum dipakai.</div></footer>
+
+<script>
+const GL=[
+["HIN","Helios Informatika Nusantara, yaitu Helios sendiri. Kode PID contoh: [HIN/26.2216]."],
+["Peran di Helios","Leader team = kak Via. Manager = ko Ernest. General Manager = ci Vinlux. Presdir = ci Pony. RTO diminta ke kak Sisi."],
+["Winner BP","Tombol di SINTA langkah Company Partner untuk menandai partner yang memenangkan project."],
+["Pipeline Search","Tombol di form PID SICTI untuk menarik data pipeline SINTA ke PID."],
+["PO Received","Status pipeline di SINTA setelah PO partner diterima. Urutan status: Entry, OnGoing, PO Received, Delivered."],
+["Spot / Forward Rate","Rate USD ke Rp di SICTI. Berubah tiap hari (16 Des: sekitar 18.579, 17 Des: 18.616)."],
+["COF External","Field hari untuk CoF di form PID dan costsheet SICTI.","aturan pengisian belum diketahui"],
+["Related Representative","Daftar reviewer di costsheet: Product, Leader, Manager, Director, General Manager."],
+["Renewal","Perpanjangan lisensi/langganan produk yang sudah dipakai end user. Bukan penjualan perangkat baru."],
+["SINTA","Sistem untuk membuat project/pipeline. Menu Sales → Pipeline.","konfirmasi nama lengkap"],
+["SICTI","Sistem untuk kurs, PID, Resource Plan, Cost Sheet, upload CSV, dan generate SO."],
+["Pipeline","Daftar peluang penjualan beserta estimasi nilai, margin dan tanggal. Project baru dimulai di sini."],
+["PID","Project ID. Di costsheet contoh berbentuk CS/26-12-16/18348 [HIN/26.2216]. Baru bisa dibuat setelah project Move Ongoing."],
+["BP","Business Partner, yaitu partner yang membeli dari kita (di contoh: Datanet). Di catatan, BP juga muncul sebagai dokumen bersama PDF.","konfirmasi arti BP di 'PDF & BP'"],
+["EU","End User, pemakai akhir (di contoh: Asmin Koalindo Tuhup)."],
+["Revenue","Harga yang kita tagihkan ke partner, sebelum pajak."],
+["GP","Gross Profit. Revenue dikurangi COGS dan biaya lain. Di costsheet: GP Net."],
+["Markup","Kenaikan di atas COGS. Di contoh 19,07%. Berbeda dengan margin."],
+["Margin / % GP","GP dibagi harga jual. Di contoh 16,01%. Margin 3–4% tergolong tidak sehat."],
+["COGS","Cost of Goods Sold. Harga kita membeli dari Sangfor (USD × kurs SICTI), ditambah biaya terkait seperti CoF."],
+["CoF","Cost of Fund. Biaya dana karena kita menalangi. 1% dari COGS untuk 1 bulan, dimasukkan langsung ke COGS."],
+["Kurs","Nilai tukar USD ke Rp yang dipakai SICTI. Cek sebelum menghitung."],
+["BOQ","Bill of Quantity. Daftar item, jumlah dan harga. Ada BOQ Sangfor (USD, harga beli) dan quotation ke partner (IDR)."],
+["ESS","Awalan kode: Essential Bundle, lisensi fitur selama masa tertentu."],
+["STS","Awalan kode: Software and Technical Support."],
+["HRTF","Awalan kode: Return To Factory, dukungan hardware."],
+["IAG","Produk Sangfor yang datang dengan hardware. Yang diperpanjang hanya lisensi dan dukungan."],
+["Costsheet","Lembar biaya dari SICTI: COGS, Sales, GP per baris, plus blok approval. Bahan order ke Sangfor."],
+["CSV","File yang diupload ke SICTI (template 'SICTI Upload Format') berisi part number, qty, harga USD. Setelah CSV selesai, costsheet dibuat."],
+["SO","Sales Order. Harus di-generate, jangan lupa."],
+["PO","Purchase Order. Ada dua: PO partner ke Helios, dan PO Helios ke Sangfor."],
+["TOP","Terms of Payment. Jangka waktu bayar partner, misal 30–45 hari, CBD, atau On-PO.","konfirmasi"],
+["CBD","Cash Before Delivery. Bayar sebelum barang/lisensi dikirim.","konfirmasi"],
+["DPP / PPN","DPP: dasar pengenaan pajak. Di PO contoh PPN 12% dihitung dari DPP = 11/12 harga. Total PO = harga + PPN."],
+["MDF","Market Development Fund, dana promosi dari vendor. Bersama Pcash perlu approval Manager lalu GM.","konfirmasi"],
+["Pcash","Insentif tunai terkait MDF.","konfirmasi"],
+["Contingency / SVS","SVS memiliki pajak sendiri 16%, jadi harga request dikali 84% (0,84). Approval GM dan Presdir lewat email.","kepanjangan SVS belum diketahui"],
+["Internal services","Biaya layanan internal 15–20%. Perlu koordinasi dengan ko Ernest (bukan approval), dan di PID isi Installation = YES.","dasar hitung persen belum jelas"],
+["Presales","Satu-satunya pihak yang dicantumkan di contact information.","kolom contact information"],
+["Channel","Tim yang menerima PDF dan BP.","konfirmasi"],
+["TAM","Muncul di catatan (TAM → user) dan di costsheet sebagai 'TAM EU'.","konfirmasi"],
+["Special Bid / Midmarket / GEO / Rebate / Promo","Penanda di header costsheet. Di contoh semuanya NO.","konfirmasi arti tiap penanda"],
+["Double Book","Kolom di blok approval costsheet (User N/A di contoh).","konfirmasi"],
+["BOD","Board of Directors. Tertulis 'Approved by BOD' di costsheet."],
+["Est. Delivery","Batas komitmen kita mengantar ke partner. Kita yang menentukan: sekitar 3 minggu dari pembuatan pipeline (proses PO ke Sangfor)."],
+["Request to Update","Cara mengubah project yang sudah ada, bukan membuat project baru. Singkatannya RTO."],
+["Move Ongoing","Mengubah status project di SINTA supaya PID bisa dibuat."],
+["RTO","Request To Update. Diminta ke kak Sisi lewat SINTA. Setelah RTO, SICTI membuat PID."]
+];
+const gl=document.getElementById('gl'),gs=document.getElementById('gsearch');
+function drawGL(){const q=gs.value.trim().toLowerCase();gl.innerHTML=GL.filter(g=>!q||(g[0]+' '+g[1]).toLowerCase().includes(q)).map(g=>`<div><dt>${g[0]}</dt><dd>${g[1]}${g[2]?`<small><span class="tag w">${g[2]}</span></small>`:''}</dd></div>`).join('')||'<p class="sub">Tidak ada istilah yang cocok.</p>'}
+gs.addEventListener('input',drawGL);drawGL();
+
+/* step by step */
+const G=n=>`<span class="tag g">Review: ${n}</span>`,S=n=>`<span class="tag">${n}</span>`;
+const PH=[
+["FASE A · PERSIAPAN",[
+ ["Cari lisensi yang jatuh tempo","Lihat renewal 3 bulan ke depan. Catat end user, partner, dan tanggal berakhir lisensi.",[]],
+ ["Minta BOQ ke Sangfor","BOQ berisi harga beli dalam USD. Catat masa berlaku BOQ (di contoh 2 minggu).",[]],
+ ["Periksa BOQ","Jumlahkan sendiri semua baris dan bandingkan dengan grand total. Pastikan semua baris renewal (ESS/STS/HRTF dst), periode dan qty benar.",[]],
+ ["Cek kurs di SICTI","Gunakan kurs SICTI untuk menghitung COGS, bukan kurs lain.",[S('SICTI')]],
+ ["Hitung kalkulasi awal","COGS = USD × kurs. Tambah CoF 1%, potongan pajak bila contingency/SVS, internal services bila Installation = Yes. Gunakan bab 10.",[]]
+]],
+["FASE B · PIPELINE",[
+ ["Kirim kalkulasi untuk review","Margin sehat tanpa hitungan khusus: kirim ke leader, CC Manager dan GM. Ada MDF/Pcash: Manager dulu baru GM. Contingency/SVS: GM dan Presdir lewat email. Subjek: Approval Kalkulasi PID-…",[G('Leader (kak Via)'),G('Manager (ko Ernest)'),G('GM (ci Vinlux)'),G('Presdir (ci Pony) bila SVS')]],
+ ["Create project di SINTA","Menu Sales → Pipeline → Create Pipeline (5 langkah: Information, Product Detail, Company Partner, Other, Summary). Isi nama project, produk HIN Sangfor - IAM, Est Rev dan Est GP dalam Rp (sebelum pajak), TOP, Est. Delivery, partner dan user. Est. Delivery kita yang atur: sekitar 3 minggu dari hari pipeline dibuat, karena itu waktu proses PO ke Sangfor. Pipeline bisa dibuat untuk renewal 3 bulan ke depan. Kalau partner belum ada, isi Retail and user. Project yang sudah ada: Request to Update.",[S('SINTA')]],
+ ["Buat quotation ke partner","Total sebelum pajak harus sama dengan Revenue di SINTA. Cantumkan ToP dan masa berlaku.",[]],
+ ["Kirim PDF dan BP ke Channel","Contact information hanya Presales.",[]],
+ ["Update pipeline setiap 2 minggu","Wajib selama project masih berjalan. Perbarui status, tanggal, dan nominal.",[S('SINTA')]]
+]],
+["FASE C · PO PARTNER",[
+ ["Terima dan periksa PO partner","Subtotal sebelum PPN harus sama dengan quotation. Cek item, qty, ToP, tanggal, nama end user.",[]],
+ ["Request to Update (RTO) ke kak Sisi","Di Update Pipeline buka tab Request to Update, kirim pesan ke kak Sisi (contoh: Dear Kak Sisi, please move PO. Thank You). Status berjalan Entry → OnGoing → PO Received.",[S('SINTA')]],
+ ["Move project ke Ongoing","Pastikan status pipeline sudah OnGoing atau PO Received. Menurut catatan Anda, tanpa ini PID tidak bisa dibuat.",[S('SINTA')]]
+]],
+["FASE D · PID DAN COSTSHEET",[
+ ["Buat PID","Purchasing → Transaction → PID Registration → Create PID. Klik Pipeline Search untuk menarik pipeline. Isi PIC Role, Installation (YES bila ada instalasi), Payment Type, PO Number From BP, PO Date, Receive PO Date, upload PO BP dan Quotation, lalu Term of Payment. Cek Est Revenue sama dengan SINTA.",[S('SICTI')]],
+ ["Buat Cost Sheet","Resource Plan → Costsheet → Create Cost Sheet. Header: Company HIN, Product Type, cek Spot/Forward Rate hari ini, COGS Currency USD, CSV Format Template-Upload. Di tab General Information isi CS Description, Project ID (cari PID tadi), Est. Installation, Quotation No.",[S('SICTI')]],
+ ["Siapkan dan upload CSV","Klik Browse .csv Format. Template bisa diunduh lewat link Download csv format for upload: part no, deskripsi, qty, harga USD, net price. Satu baris per item BOQ. Lalu cek tab All Cost Planning: jumlah item dan Subtotal IDR.",[S('SICTI')]],
+ ["Periksa costsheet","Bandingkan Total Sales, COGS, GP Net dengan hasil kalkulasi awal. Gunakan bab 05. Kalau beda dari SINTA, perbarui SINTA.",[S('SICTI'),S('SINTA')]],
+ ["Minta approval costsheet","Reviewer ada di Related Representative: Leader, Manager, Director, General Manager. Pantau di List of Cost Sheet sampai Current Approval = Final dan Final Approval = Yes.",[G('Leader (kak Via)'),G('Manager (ko Ernest)'),G('Director'),G('GM (ci Vinlux)')]]
+]],
+["FASE E · ORDER",[
+ ["Generate SO","Di Create Cost Sheet, tab General Information, centang Generate SO. Kode muncul di Generate SO Code. Jangan lupa.",[S('SICTI')]],
+ ["Cek pembayaran partner","On PO: partner sudah bayar baru PO ke Sangfor. Before Delivery: boleh loading, cek bayar OK. After Delivery: beri waktu sesuai ToP.",[G('Leader (kak Via) bila ada masalah')]],
+ ["Kirim ke Sangfor","Costsheet jadi bahan order. Kirim BOQ dengan harga kita. Pindahkan PO ke kak Via (leader team).",[]]
+]],
+["FASE F · DELIVERY DAN PENUTUPAN",[
+ ["Aktifkan lisensi hanya setelah syarat bayar terpenuhi","Jangan kasih license kalau belum bayar.",[]],
+ ["Tagih partner sesuai ToP","Hitung hari dari titik yang benar (delivery atau invoice).",[]],
+ ["Cocokkan terakhir SINTA dan SICTI","Revenue, GP dan produk harus sama di keduanya.",[S('SINTA'),S('SICTI')]]
+]]
+];
+let stepN=0;const stepRef=[];
+document.getElementById('steps').innerHTML=PH.map(p=>`<div class="phase">${p[0]}</div><ul class="cl">${p[1].map(s=>{const i=stepN++;stepRef.push(s);return `<li><label><input type="checkbox" id="st${i}"><span><span class="st">${i+1}. ${s[0]}</span><span class="dt">${s[1]}</span>${s[2].length?`<span class="tg">${s[2].join('')}</span>`:''}</span></label></li>`}).join('')}</ul>`).join('');
+function stepUpd(){const n=document.querySelectorAll('#steps input:checked').length;document.getElementById('stepprog').textContent=`${n} dari ${stepN} langkah selesai`;document.getElementById('stepbar').style.width=(n/stepN*100)+'%'}
+try{for(let i=0;i<stepN;i++){if(localStorage.getItem('rn-st'+i)==='1')document.getElementById('st'+i).checked=true}}catch(e){}
+document.getElementById('steps').addEventListener('change',e=>{try{localStorage.setItem('rn-'+e.target.id,e.target.checked?'1':'0')}catch(x){}stepUpd()});
+document.getElementById('stepreset').addEventListener('click',()=>{document.querySelectorAll('#steps input').forEach(c=>{c.checked=false;try{localStorage.removeItem('rn-'+c.id)}catch(x){}});stepUpd()});
+stepUpd();
+
+function mkChecklist(id,progId,items,prefix){
+  const ul=document.getElementById(id),pr=document.getElementById(progId);
+  ul.innerHTML=items.map((t,i)=>`<li><label><input type="checkbox" id="${prefix}${i}"><span><span class="st">${t}</span></span></label></li>`).join('');
+  const upd=()=>{const n=ul.querySelectorAll('input:checked').length;pr.textContent=`${n} dari ${items.length} selesai`};
+  ul.addEventListener('change',upd);upd();
+}
+mkChecklist('boqcl','boqprog',[
+ "Pastikan setiap baris adalah lisensi/renewal (ada periode, misal 1Y), bukan perangkat baru.",
+ "Cocokkan model dengan perangkat end user (contoh: IAG5200-AC-I).",
+ "Cek periode, qty, dan tipe paket sesuai kontrak lama.",
+ "Jumlahkan sendiri semua baris, bandingkan dengan grand total (contoh: selisih USD 0,01).",
+ "Cek masa berlaku BOQ dan catatan pajak/instalasi di bagian Notes.",
+ "Bedakan dokumen: BOQ Sangfor (USD, harga beli) atau quotation partner (IDR, harga jual).",
+ "Pakai kurs SICTI untuk mengubah USD ke Rp."
+],'b');
+
+/* cek nominal */
+const nf=n=>isNaN(n)?'-':n.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2});
+function recon(){
+  const v=i=>+document.getElementById(i).value||0;
+  const sr=v('x-sr'),sg=v('x-sg'),q=v('x-q'),po=v('x-po'),cs=v('x-cs'),cc=v('x-cc'),cg=v('x-cg'),usd=v('x-usd'),k=v('x-k');
+  const eq=(a,b)=>Math.abs(a-b)<=1;
+  const exp=usd*k,tol=Math.max(1,cc*0.001);
+  const C=[
+   ['Revenue SINTA = Total Sales costsheet',eq(sr,cs),`SINTA ${nf(sr)} · costsheet ${nf(cs)}`],
+   ['Quotation = PO partner (sebelum PPN)',eq(q,po),`Quotation ${nf(q)} · PO ${nf(po)}`],
+   ['Quotation = Revenue SINTA',eq(q,sr),`Selisih ${nf(q-sr)}`],
+   ['GP SINTA = GP Net costsheet',eq(sg,cg),`SINTA ${nf(sg)} · costsheet ${nf(cg)}`],
+   ['Sales − COGS = GP costsheet',eq(cs-cc,cg),`Hitung ${nf(cs-cc)} · costsheet ${nf(cg)}`],
+   ['COGS costsheet ≈ USD BOQ × kurs SICTI',Math.abs(cc-exp)<=tol,`USD × kurs = ${nf(exp)} · costsheet ${nf(cc)}`]
+  ];
+  const pct=cs>0?cg/cs*100:0,mk=cc>0?(cs/cc-1)*100:0;
+  document.getElementById('recon').innerHTML=C.map(c=>`<div class="row"><div>${c[0]}<small>${c[2]}</small></div><span class="pill ${c[1]?'good':'bad'}">${c[1]?'Sesuai':'Tidak sesuai'}</span></div>`).join('')+`<div class="row"><div>Margin (GP ÷ Sales)<small>Markup di atas COGS: ${mk.toFixed(2)}%</small></div><span class="pill warn">${pct.toFixed(2)}%</span></div>`;
+}
+document.querySelectorAll('input[id^="x-"]').forEach(e=>e.addEventListener('input',recon));recon();
+
+/* kalkulator */
+const $=i=>document.getElementById(i);
+const rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
+function calc(){
+  const rev=+$('rev').value||0,cogs0=+$('cogs').value||0,thr=+$('thr').value||0;
+  const cofOn=$('cof').checked,contOn=$('cont').checked,instOn=$('inst').checked,mdf=$('mdf').checked;
+  $('contwrap').style.display=contOn?'':'none';
+  $('instwrap').style.display=instOn?'':'none';
+  const cof=cofOn?cogs0*0.01:0;
+  const cogs=cogs0+cof;
+  const revNet=contOn?rev*0.84:rev;
+  const inst=instOn?rev*(+$('instp').value||0)/100:0;
+  const gp=revNet-cogs-inst;
+  const pct=revNet>0?gp/revNet*100:0;
+  const rows=[
+   ['Revenue',rp(rev)],
+   ...(contOn?[['Revenue setelah potongan pajak 16%',rp(revNet)]]:[]),
+   ['COGS dasar',rp(cogs0)],
+   ...(cofOn?[['CoF 1% dari COGS',rp(cof)]]:[]),
+   ['COGS total',rp(cogs)],
+   ...(instOn?[['Internal services',rp(inst)]]:[]),
+  ];
+  $('res').innerHTML=rows.map(r=>`<div class="r"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')+`<div class="r t"><span>GP</span><span>${rp(gp)}</span></div>`;
+  const healthy=pct>thr&&gp>0;
+  const route=[];
+  if(contOn)route.push('Contingency/SVS: approval <b>GM dan Presdir</b> lewat email.');
+  if(mdf)route.push('MDF/Pcash: minta approval <b>Manager</b> dulu, baru ke <b>GM</b>.');
+  if(!contOn&&!mdf&&healthy)route.push('Margin sehat tanpa pengecualian: kirim ke <b>leader</b>, CC <b>Manager dan GM</b>.');
+  if(!contOn&&!mdf&&!healthy)route.push('Margin di bawah ambang: jangan lanjut sendiri, diskusikan dengan leader dan Manager.');
+  $('verdict').innerHTML=`<div class="big">${pct.toFixed(2)}%</div><p style="margin:0 0 8px">GP terhadap revenue <span class="pill ${gp<=0?'bad':healthy?'good':'warn'}">${gp<=0?'Rugi':healthy?'Margin sehat':'Di bawah ambang'}</span></p><p style="margin:0;font-weight:600">Jalur approval</p><ul class="appr">${route.map(r=>`<li>${r}</li>`).join('')}</ul><p style="margin:10px 0 0;font-size:13px;color:var(--muted)">Subjek email: Approval Kalkulasi PID-…</p>`;
+}
+document.querySelectorAll('.calc input,.calc select').forEach(e=>{if(e.id.startsWith('x-'))return;e.addEventListener('input',calc);e.addEventListener('change',calc)});
+$('preset').addEventListener('click',()=>{
+  $('rev').value=31607231.5;$('cogs').value=26545860.99;
+  $('cof').checked=false;$('cont').checked=false;$('inst').checked=false;$('mdf').checked=false;calc();
+});
+calc();
+
+/* kuis */
+const QZ=[
+ {q:"Apa yang di-renewal pada IAG52 di contoh Asmin?",o:["Perangkat barunya","Lisensi dan dukungan 1 tahun","Kabel dan rack","Seluruh paket termasuk hardware"],a:1,e:"Tiga baris BOQ semuanya ber-periode 1Y: lisensi ESS, support software STS, support hardware HRTF."},
+ {q:"Total PO partner Rp35.084.026,5. Berapa yang masuk sebagai Revenue di SINTA?",o:["35.084.026,5","31.607.231,5","28.973.295,54","3.476.795"],a:1,e:"Revenue sebelum pajak, yaitu subtotal PO dan Total Exc Tax di quotation."},
+ {q:"Costsheet: Sales 31.607.231,5 dan COGS 26.545.861. Berapa % GP (margin)?",o:["19,07%","16,01%","15,92%","5,06%"],a:1,e:"GP 5.061.370 ÷ Sales 31.607.231 = 16,01%. 19,07% adalah markup di atas COGS."},
+ {q:"Kalkulasi awal pakai kurs 18.600, costsheet pakai kurs SICTI. Mana yang berlaku?",o:["Kalkulasi awal","Costsheet SICTI","Rata-rata keduanya","Yang lebih tinggi"],a:1,e:"Kurs dicek di SICTI. Setelah costsheet jadi, perbarui SINTA bila beda."},
+ {q:"Kapan PID baru bisa dibuat?",o:["Begitu lead masuk","Setelah project di-Move Ongoing","Setelah barang dikirim","Setelah SO dibayar"],a:1,e:"Setelah RTO, SICTI membuat PID, hanya kalau status sudah Move Ongoing."},
+ {q:"CoF 1% untuk ToP 3 bulan. Berapa kali 1% ditambahkan menurut catatan?",o:["3 kali","Sekali saja, langsung ke COGS","Tidak ditambahkan","Setiap bulan bertambah"],a:1,e:"Catatan: jangan dikali bulan berikutnya, langsung ke COGS."},
+ {q:"Contingency/SVS memakai potongan pajak 16%. Siapa yang memberi approval?",o:["Leader saja","Manager saja","GM dan Presdir lewat email","Presales"],a:2,e:"Approval GM dan Presdir by mail."},
+ {q:"ToP On PO. Apa syarat sebelum PO ke Sangfor?",o:["Partner sudah bayar","Barang sudah sampai","Invoice terbit","Tidak ada syarat"],a:0,e:"On PO: partner wajib sudah bayar baru kita PO ke Sangfor."},
+ {q:"Apa arti kode HRTF-IAG52-1Y?",o:["Lisensi fitur 1 tahun","Support hardware Return To Factory 1 tahun","Perangkat IAG52 baru","Jasa instalasi"],a:1,e:"HRTF = Return To Factory, dukungan hardware selama 1 tahun untuk IAG52."},
+ {q:"Setelah CSV selesai, apa yang dibuat di SICTI sebagai bahan order ke Sangfor?",o:["Quotation partner","Costsheet","Pipeline baru","Kontrak"],a:1,e:"Costsheet. Setelah itu jangan lupa generate SO."},
+ {q:"Siapa yang boleh dicantumkan di contact information?",o:["Siapa saja","Hanya Presales","Hanya Sales","Hanya partner"],a:1,e:"Contact information hanya Presales."},
+ {q:"Di SICTI, menu mana untuk membuat PID?",o:["Resource Plan → Costsheet","Purchasing → Transaction → PID Registration","Selling → Pipeline","Finance → Invoice"],a:1,e:"PID dibuat di PID Registration. Costsheet dibuat setelahnya dan memilih PID itu."},
+ {q:"SINTA menampilkan Est Rev Rp31.607.231,50 dengan rate 18.579. Kira-kira berapa Est Rev dalam USD?",o:["1.428,81","1.701,23","272,43","31.607"],a:1,e:"Rp ÷ rate = 1.701,23. USD 1.428,81 adalah COGS (harga beli) dan 272,43 adalah GP."}
+];
+let ans={};
+function drawQ(){
+  $('quiz').innerHTML=QZ.map((x,i)=>{
+    const d=ans[i]!==undefined;
+    return `<div class="q"><p class="qt">${i+1}. ${x.q}</p><div class="opts">${x.o.map((o,j)=>`<button type="button" class="o${d?(j===x.a?' ok':(j===ans[i]?' no':'')):''}" data-i="${i}" data-j="${j}" ${d?'disabled':''}>${o}</button>`).join('')}</div>${d?`<p class="fb">${ans[i]===x.a?'Benar. ':'Belum tepat. '}${x.e}</p>`:''}</div>`}).join('');
+  const done=Object.keys(ans).length,ok=Object.keys(ans).filter(k=>ans[k]===QZ[k].a).length;
+  $('score').textContent=done?`Skor ${ok} dari ${done} dijawab (total ${QZ.length} soal)`:'';
+}
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('button.o');if(!b||b.disabled)return;ans[b.dataset.i]=+b.dataset.j;drawQ()});
+$('qreset').addEventListener('click',()=>{ans={};drawQ()});
+drawQ();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

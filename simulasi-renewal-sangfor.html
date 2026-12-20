@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulasi renewal Sangfor</title>
+<meta name="claude:search" content="Simulator latihan proses renewal Sangfor dalam 7 tahap: kalkulasi margin, membuat pipeline SINTA, request to update, PID Registration, CSV upload, costsheet SICTI, approval dan order. Ada panel inbox yang menyiapkan draf email dan pesan untuk leader, manager, GM, dan presdir di tiap tahap. Berbahasa Indonesia, memakai contoh kasus renewal IAG52.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Bricolage+Grotesque:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: stepper di atas, form simulasi di kiri, inbox email sticky di kanan (menumpuk di bawah pada layar sempit) */
+:root{
+  --bg:#f5f6f4; --surface:#ffffff; --ink:#1c2420; --muted:#5b6a62; --line:#d9dfda;
+  --accent:#0f6b5c; --accent-soft:#dff0ec;
+  --warn:#9a5b00; --warn-soft:#fbefd6; --bad:#a3302a; --bad-soft:#f8e1de; --good:#1d7a3f; --good-soft:#dcf1e3;
+  --gate:#5a3d9a; --gate-soft:#ebe4f8;
+  --f-display:'Bricolage Grotesque','IBM Plex Sans',system-ui,sans-serif;
+  --f-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121715; --surface:#1a211e; --ink:#e6ece8; --muted:#9baba3; --line:#2e3a35;
+  --accent:#4cc3ab; --accent-soft:#17332d;
+  --warn:#e3b05a; --warn-soft:#3a2d12; --bad:#ef8a82; --bad-soft:#3d1c19; --good:#6fd394; --good-soft:#15331f;
+  --gate:#b9a2ee; --gate-soft:#2a2144; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#121715; --surface:#1a211e; --ink:#e6ece8; --muted:#9baba3; --line:#2e3a35;
+  --accent:#4cc3ab; --accent-soft:#17332d;
+  --warn:#e3b05a; --warn-soft:#3a2d12; --bad:#ef8a82; --bad-soft:#3d1c19; --good:#6fd394; --good-soft:#15331f;
+  --gate:#b9a2ee; --gate-soft:#2a2144; color-scheme:dark;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 12px;display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap}
+h1{font:700 clamp(26px,4vw,36px)/1.1 var(--f-display);margin:0 0 6px}
+header p{margin:0;color:var(--muted);max-width:62ch}
+.k{font:500 12px var(--f-mono);color:var(--accent);margin:0 0 6px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#06201a}}
+:root[data-theme="dark"] .btn{color:#06201a}
+.btn.o{background:transparent;color:var(--accent)}
+.btn.s{padding:5px 10px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+/* stepper */
+.steps{display:flex;gap:6px;overflow-x:auto;padding:6px 0 12px;margin:0;list-style:none}
+.steps button{white-space:nowrap;display:flex;gap:8px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--muted)}
+.steps button b{font:500 12px var(--f-mono)}
+.steps button.on{border-color:var(--accent);color:var(--ink);background:var(--accent-soft)}
+.steps button.done b::after{content:" ✓";color:var(--good)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start;padding-bottom:60px}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:14px}
+h2{font:700 22px/1.2 var(--f-display);margin:0 0 4px}
+h3{font:600 15px var(--f-body);margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 14px;max-width:70ch}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.f3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 16px}
+@media(max-width:640px){.f2,.f3{grid-template-columns:1fr}}
+.field{display:grid;gap:3px;margin-bottom:10px;align-content:start}
+.field label{font-size:13px;font-weight:500}
+.field small{color:var(--muted);font-size:12px}
+input[type=text],input[type=number],input[type=date],select,textarea{padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;width:100%;min-width:0;font-variant-numeric:tabular-nums}
+input[readonly]{opacity:.75}
+textarea{resize:vertical;min-height:70px}
+.chk{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}
+.chk input{margin-top:4px;accent-color:var(--accent)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font:600 12px var(--f-mono);color:var(--muted);background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-family:var(--f-mono);font-size:13px;white-space:nowrap}
+td input{padding:5px 7px}
+.res .r{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.res .r span:last-child{font-family:var(--f-mono);text-align:right}
+.res .r.t{border-bottom:2px solid var(--ink);font-weight:600}
+.big{font:700 32px var(--f-display);margin:4px 0}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.good{background:var(--good-soft);color:var(--good)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.tag{display:inline-block;font:500 11px var(--f-mono);padding:2px 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.g{background:var(--gate-soft);color:var(--gate)}
+.tag.w{background:var(--warn-soft);color:var(--warn)}
+.note{border-left:3px solid var(--warn);background:var(--warn-soft);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;font-size:14px}
+.note.info{border-color:var(--accent);background:var(--accent-soft)}
+.checks .row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.checks small{display:block;color:var(--muted)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.bar{display:flex;border-radius:99px;overflow:hidden;border:1px solid var(--line);margin-bottom:12px}
+.bar span{flex:1;text-align:center;padding:7px 4px;font-size:13px;font-weight:600;background:var(--bg);color:var(--muted)}
+.bar span.on{background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bar span.on{color:#06201a}}
+:root[data-theme="dark"] .bar span.on{color:#06201a}
+details.sub-s{border:1px solid var(--line);border-radius:8px;margin-bottom:8px;padding:0 12px;background:var(--surface)}
+details.sub-s summary{cursor:pointer;padding:10px 0;font-weight:600}
+.chat{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0;font-size:14px;min-height:40px}
+.chat div{margin-bottom:6px}
+.chat small{color:var(--muted)}
+.chain{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0 10px}
+.chain span.st{padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-size:13px}
+.chain span.st.ok{background:var(--good-soft);border-color:var(--good);color:var(--good);font-weight:600}
+pre.csv{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;overflow-x:auto;font:12px/1.5 var(--f-mono);margin:0 0 8px;white-space:pre}
+/* inbox */
+aside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+@media(max-width:1000px){aside{position:static;max-height:none}}
+.inbox{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.inbox h2{padding:14px 14px 0;font-size:18px}
+.inbox .top{padding:0 14px 10px;border-bottom:1px solid var(--line)}
+.inbox .seg{display:flex;gap:6px;margin-top:8px}
+.mail{border-bottom:1px solid var(--line);padding:10px 14px}
+.mail:last-child{border-bottom:0}
+.mail.sent{opacity:.55}
+.mail .hd{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:4px}
+.mail .sj{font-weight:600;font-size:14px;display:block}
+.mail .tc{font-size:13px;color:var(--muted)}
+.mail pre{white-space:pre-wrap;font:13px/1.5 var(--f-body);margin:6px 0;background:var(--bg);padding:8px;border-radius:6px;border:1px solid var(--line)}
+.mail .ac{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mail label{font-size:13px;display:flex;gap:6px;align-items:center}
+.empty{padding:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <p class="k">PT HELIOS · LATIHAN</p>
+    <h1>Simulasi renewal Sangfor</h1>
+    <p>Jalankan satu renewal dari kalkulasi sampai costsheet. Angka awal adalah kasus Asmin Koalindo. Ubah angkanya dan lihat peringatan muncul. Panel inbox di kanan menyiapkan email dan pesan untuk tiap tahap.</p>
+  </div>
+  <button class="btn o" id="reset" type="button">Reset ke contoh Asmin</button>
+</header>
+<ol class="steps" id="steps"></ol>
+<div class="grid">
+<main>
+
+<!-- 1 KALKULASI -->
+<section class="panel" data-step="0">
+  <div class="card">
+    <h2>1. Kalkulasi</h2>
+    <p class="sub">Isi dari BOQ Sangfor (USD) dan harga ke partner (Rp, sebelum pajak). Kurs diambil dari SICTI.</p>
+    <div class="f2">
+      <div class="field"><label for="eu">End user</label><input id="eu" type="text" value="PT Asmin Koalindo Tuhup"></div>
+      <div class="field"><label for="bp">Partner (BP)</label><input id="bp" type="text" value="PT Datanet Sistem Integrasi"></div>
+      <div class="field"><label for="prod">Nama produk di project</label><input id="prod" type="text" value="IAG52"></div>
+      <div class="field"><label for="expiry">Lisensi berakhir</label><input id="expiry" type="date" value="2027-01-11"></div>
+    </div>
+    <h3>BOQ Sangfor</h3>
+    <div class="tw"><table>
+      <thead><tr><th>Kode part</th><th>Deskripsi singkat</th><th class="n">Qty</th><th class="n">USD / unit</th><th class="n">Subtotal</th></tr></thead>
+      <tbody id="boq"></tbody>
+    </table></div>
+    <div class="f3" style="margin-top:12px">
+      <div class="field"><label for="boqTot">Grand total di dokumen BOQ (USD)</label><input id="boqTot" type="number" step="0.01" value="1428.82"></div>
+      <div class="field"><label for="kurs">Rate SICTI (Rp / USD)</label><input id="kurs" type="number" step="0.01" value="18579"></div>
+      <div class="field"><label for="rev">Harga ke partner (Rp, sebelum pajak)</label><input id="rev" type="number" step="0.01" value="31607231.5"></div>
+    </div>
+    <div class="f3">
+      <div class="field"><label for="top">Terms of Payment</label>
+        <select id="top"><option value="onpo">On PO</option><option value="before">Before Delivery</option><option value="a30" selected>30 hari setelah delivery</option><option value="a45">45 hari setelah delivery</option></select></div>
+      <div class="field"><label for="thr">Ambang margin sehat (%)</label><input id="thr" type="number" step="0.5" value="4"><small>Catatan: 3–4% tidak sehat.</small></div>
+      <div class="field"><label for="instp">Internal services (%)</label><input id="instp" type="number" step="1" value="15"><small>15–20%, hanya bila Installation Yes.</small></div>
+    </div>
+    <div class="chk"><input id="cof" type="checkbox"><label for="cof">Masukkan CoF 1% dari COGS (contoh Asmin tidak memasukkannya)</label></div>
+    <div class="chk"><input id="svs" type="checkbox"><label for="svs">Ada contingency / SVS (harga request × 0,84)</label></div>
+    <div class="chk"><input id="mdf" type="checkbox"><label for="mdf">Ada MDF / Pcash</label></div>
+    <div class="chk"><input id="inst" type="checkbox"><label for="inst">PID Installation = Yes (internal services, koordinasi ko Ernest)</label></div>
+  </div>
+  <div class="card"><h3>Hasil</h3><div id="calcOut"></div></div>
+</section>
+
+<!-- 2 SINTA -->
+<section class="panel" data-step="1" hidden>
+  <div class="card">
+    <h2>2. SINTA: Create Pipeline</h2>
+    <p class="sub">Sales → Pipeline → Create Pipeline. Lima langkah. Angka Rp harus sama dengan kalkulasi.</p>
+    <div class="bar" aria-hidden="true"><span class="on">Entry</span><span>OnGoing</span><span>PO Received</span><span>Delivered</span></div>
+    <div style="margin-bottom:10px"><button class="btn o s" id="s-auto" type="button">Isi otomatis dari kalkulasi</button> <button class="btn o s" id="s-clear" type="button">Kosongkan</button></div>
+    <details class="sub-s" open><summary>1 · Information</summary>
+      <div class="f2">
+        <div class="field"><label for="s-for">Create Pipeline For</label><input id="s-for" type="text" value="Helios Informatika Nusantara" readonly></div>
+        <div class="field"><label for="s-name">Project Name</label><input id="s-name" type="text"></div>
+        <div class="field"><label for="s-del">Est Delivery</label><input id="s-del" type="date"><small>Kita yang atur, sekitar 3 minggu dari hari ini.</small></div>
+        <div class="field"><label for="s-pres">Presales</label><select id="s-pres"><option>Yes</option><option>No</option></select></div>
+        <div class="field"><label for="s-rate">Currency (Rp / USD)</label><input id="s-rate" type="number" step="0.01"></div>
+        <div class="field"><label for="s-ref">Currency References</label><select id="s-ref"><option>IDR</option><option>USD</option></select></div>
+      </div>
+      <p class="sub" style="margin:0 0 10px">Source Of Information, Pipeline Type, Probability, Principal Reg, Competition Status: pilih dari daftar di SINTA. Nilai untuk renewal belum dikonfirmasi.</p>
+    </details>
+    <details class="sub-s" open><summary>2 · Product Detail</summary>
+      <div class="f2">
+        <div class="field"><label for="s-prod">Product</label><select id="s-prod"><option>HIN Sangfor - IAM</option><option>HIN Sangfor - NGAF</option><option>HIN Sangfor - MCS</option></select></div>
+        <div class="field"><label for="s-rev">Est Rev Subtotal (Rp)</label><input id="s-rev" type="number" step="0.01"></div>
+        <div class="field"><label for="s-revu">Est Rev Subtotal ($) terhitung</label><input id="s-revu" type="text" readonly></div>
+        <div class="field"><label for="s-gp">Est GP Subtotal (Rp)</label><input id="s-gp" type="number" step="0.01"></div>
+        <div class="field"><label for="s-gpu">Est GP Subtotal ($) terhitung</label><input id="s-gpu" type="text" readonly></div>
+      </div>
+    </details>
+    <details class="sub-s" open><summary>3 · Company Partner</summary>
+      <div class="f2">
+        <div class="field"><label for="s-eu">End User (type Company)</label><input id="s-eu" type="text"></div>
+        <div class="field"><label for="s-bp">Business Partner (Winner BP)</label><input id="s-bp" type="text"></div>
+      </div>
+      <p class="sub" style="margin:0 0 10px">Kalau nama partner belum ada, isi Retail and user. Contact information hanya Presales.</p>
+    </details>
+    <details class="sub-s"><summary>4 · Other</summary><p class="sub">Dilewati. Hanya ada tombol Request to Update.</p></details>
+    <details class="sub-s"><summary>5 · Summary</summary><div id="s-sum" style="padding-bottom:10px"></div></details>
+  </div>
+  <div class="card"><h3>Pemeriksaan</h3><div class="checks" id="s-chk"></div></div>
+</section>
+
+<!-- 3 RTU -->
+<section class="panel" data-step="2" hidden>
+  <div class="card">
+    <h2>3. SINTA: Request to Update dan PO partner</h2>
+    <p class="sub">Setelah PO partner masuk, minta status dipindah lewat tab Request to Update.</p>
+    <div class="f3">
+      <div class="field"><label for="po-no">Nomor PO partner</label><input id="po-no" type="text" value="PO/DSI/12/26/0276"></div>
+      <div class="field"><label for="po-sub">Subtotal PO sebelum PPN (Rp)</label><input id="po-sub" type="number" step="0.01" value="31607231.5"></div>
+      <div class="field"><label for="po-date">Tanggal PO</label><input id="po-date" type="date"></div>
+    </div>
+    <div id="po-out"></div>
+    <h3 style="margin-top:14px">Status pipeline</h3>
+    <div class="f2">
+      <div class="field"><label for="p-status">Status sekarang</label><select id="p-status"><option>Entry</option><option>OnGoing</option><option>PO Received</option></select></div>
+    </div>
+    <div class="bar" id="p-bar"><span>Entry</span><span>OnGoing</span><span>PO Received</span><span>Delivered</span></div>
+    <h3>Tab Request to Update</h3>
+    <div class="chat" id="chat"><small>Belum ada pesan.</small></div>
+    <div class="field"><label for="rtu-msg">Pesan ke kak Sisi</label><textarea id="rtu-msg">Dear Kak Sisi, please move PO. Thank You.</textarea></div>
+    <button class="btn" id="rtu-send" type="button">Kirim (simulasi)</button>
+    <div class="note info" style="margin-top:12px">Di aplikasi asli pesan ini menggerakkan status. Di simulasi, mengirim pesan memindahkan status ke PO Received.</div>
+  </div>
+</section>
+
+<!-- 4 PID -->
+<section class="panel" data-step="3" hidden>
+  <div class="card">
+    <h2>4. SICTI: PID Registration</h2>
+    <p class="sub">Purchasing → Transaction → PID Registration → Create PID.</p>
+    <div id="pid-gate"></div>
+    <div class="f2">
+      <div class="field"><label for="pid-type">PID Type</label><input id="pid-type" type="text" value="PID Sales - PID for selling product" readonly></div>
+      <div class="field"><label>&nbsp;</label><button class="btn o" id="pid-search" type="button">Pipeline Search</button></div>
+      <div class="field"><label for="pid-name">Project Name</label><input id="pid-name" type="text" readonly></div>
+      <div class="field"><label for="pid-bp">Business Partner</label><input id="pid-bp" type="text" readonly></div>
+      <div class="field"><label for="pid-role">PIC Role</label><select id="pid-role"><option value="">Select</option><option>Product</option><option>Sales</option></select></div>
+      <div class="field"><label for="pid-inst">Installation</label><select id="pid-inst"><option value="">Select</option><option>Yes</option><option>No</option></select></div>
+      <div class="field"><label for="pid-pay">Payment Type</label><select id="pid-pay"><option value="">Select</option><option>Termin</option><option>Full payment</option></select></div>
+      <div class="field"><label for="pid-po">PO Number From BP</label><input id="pid-po" type="text"></div>
+      <div class="field"><label for="pid-pod">PO Date</label><input id="pid-pod" type="date"></div>
+      <div class="field"><label for="pid-rec">Receive PO Date</label><input id="pid-rec" type="date"></div>
+      <div class="field"><label for="pid-cof">COF External (hari)</label><input id="pid-cof" type="number" step="1"><small>Aturan pengisian belum dikonfirmasi.</small></div>
+      <div class="field"><label for="pid-rev">Est Revenue (dari pipeline)</label><input id="pid-rev" type="text" readonly></div>
+    </div>
+    <div class="chk"><input id="pid-upo" type="checkbox"><label for="pid-upo">Upload PO BP (PDF)</label></div>
+    <div class="chk"><input id="pid-uq" type="checkbox"><label for="pid-uq">Upload Quotation (PDF)</label></div>
+    <h3>Term of Payment</h3>
+    <div class="f3">
+      <div class="field"><label for="pid-tt">Type</label><select id="pid-tt"><option value="">Select</option><option value="onpo">On PO</option><option value="before">Before Delivery</option><option value="after">After Delivery</option></select></div>
+      <div class="field"><label for="pid-pct">Percentage (%)</label><input id="pid-pct" type="number" value="100"></div>
+      <div class="field"><label for="pid-days">Days</label><input id="pid-days" type="number" value="30"></div>
+    </div>
+    <button class="btn" id="pid-save" type="button">Save</button>
+    <span id="pid-no" style="margin-left:10px;font-family:var(--f-mono)"></span>
+  </div>
+  <div class="card"><h3>Pemeriksaan</h3><div class="checks" id="pid-chk"></div></div>
+</section>
+
+<!-- 5 CSV -->
+<section class="panel" data-step="4" hidden>
+  <div class="card">
+    <h2>5. File CSV (template SICTI Upload)</h2>
+    <p class="sub">Satu baris per item BOQ, harga dalam USD, tanpa diskon. Salin teks di bawah ke Notepad, simpan sebagai .csv, lalu unggah di costsheet.</p>
+    <pre class="csv" id="csv"></pre>
+    <button class="btn" id="csv-copy" type="button">Salin CSV</button> <span id="csv-ok" class="tag" hidden>Tersalin</span>
+    <div class="tw" style="margin-top:12px"><table>
+      <thead><tr><th>PART NO</th><th class="n">QTY</th><th class="n">PRICE</th><th class="n">NET PRICE</th><th class="n">SUBTOTAL</th></tr></thead><tbody id="csv-tb"></tbody>
+    </table></div>
+  </div>
+  <div class="card"><h3>Pemeriksaan</h3><div class="checks" id="csv-chk"></div></div>
+</section>
+
+<!-- 6 COSTSHEET -->
+<section class="panel" data-step="5" hidden>
+  <div class="card">
+    <h2>6. SICTI: Create Cost Sheet</h2>
+    <p class="sub">Resource Plan → Costsheet → Create Cost Sheet. Costsheet memilih PID dari tahap 4 dan membaca CSV.</p>
+    <div class="f3">
+      <div class="field"><label for="cs-co">Company</label><input id="cs-co" type="text" value="HIN" readonly></div>
+      <div class="field"><label for="cs-pt">Product Type</label><select id="cs-pt"><option>HIN - Sangfor MCS</option><option>HIN - Sangfor IAM</option><option>HIN - Sangfor NGAF</option></select></div>
+      <div class="field"><label for="cs-cur">COGS Currency</label><input id="cs-cur" type="text" value="USD" readonly></div>
+      <div class="field"><label for="cs-spot">Spot Rate</label><input id="cs-spot" type="number" step="0.01"></div>
+      <div class="field"><label for="cs-fwd">Forward Rate</label><input id="cs-fwd" type="number" step="0.01"></div>
+      <div class="field"><label for="cs-desc">CS Description</label><input id="cs-desc" type="text"></div>
+    </div>
+    <div class="chk"><input id="cs-up" type="checkbox"><label for="cs-up">Browse .csv Format: unggah file CSV tahap 5</label></div>
+    <div class="chk"><input id="cs-so" type="checkbox" checked><label for="cs-so">Generate SO</label></div>
+    <button class="btn" id="cs-save" type="button">Save costsheet</button>
+    <div id="cs-gate" style="margin-top:8px"></div>
+  </div>
+  <div id="cs-out"></div>
+</section>
+
+<!-- 7 APPROVAL -->
+<section class="panel" data-step="6" hidden>
+  <div class="card">
+    <h2>7. Approval, pembayaran, dan order</h2>
+    <h3>Approval costsheet (Related Representative)</h3>
+    <div class="chain" id="ap-chain"></div>
+    <button class="btn s" id="ap-next" type="button">Setujui tahap berikutnya</button>
+    <div id="ap-extra"></div>
+  </div>
+  <div class="card">
+    <h3>Pembayaran partner dan order ke Sangfor</h3>
+    <div class="chk"><input id="paid" type="checkbox"><label for="paid">Partner sudah membayar</label></div>
+    <div id="ord"></div>
+  </div>
+  <div class="card"><h3>Rekonsiliasi akhir</h3><div class="checks" id="fin"></div></div>
+</section>
+
+<div class="nav"><button class="btn o" id="back" type="button">Kembali</button><button class="btn" id="next" type="button">Lanjut</button></div>
+</main>
+
+<aside>
+  <div class="inbox">
+    <div class="top">
+      <h2>Inbox</h2>
+      <p class="sub" style="margin:4px 0 0;font-size:13px">Siapa yang harus dikirimi apa. Alamat email tidak saya isi, tempel sendiri dari kontak.</p>
+      <div class="seg"><button class="btn s" id="f-now" type="button">Tahap ini</button><button class="btn o s" id="f-all" type="button">Semua</button></div>
+    </div>
+    <div id="mails"></div>
+  </div>
+</aside>
+</div>
+</div>
+
+<script>
+const KEY='rsim2';
+const $=i=>document.getElementById(i);
+const nf=(n,d=2)=>isFinite(n)?n.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d}):'-';
+const rp=n=>'Rp '+nf(n,0);
+const rp2=n=>'Rp '+nf(n,2);
+const today=new Date();
+const iso=d=>d.toISOString().slice(0,10);
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const MON=['JAN','FEB','MAR','APR','MEI','JUN','JUL','AGU','SEP','OKT','NOV','DES'];
+const fd=s=>{if(!s)return '-';const d=new Date(s+'T00:00:00');return d.getDate()+' '+['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][d.getMonth()]+' '+d.getFullYear()};
+const STEPS=['Kalkulasi','SINTA pipeline','Request to Update','PID','CSV','Costsheet','Approval dan order'];
+let S={in:{},step:0,pid:'',pidSaved:false,csDone:false,csCode:'',soCode:'',ap:0,pres:false,sent:{},chat:[],filter:'now',lastStatusSent:false};
+const LINES=[['ESS-IAG52-1Y','Essential Bundle (lisensi fitur), 1 Year',1,1020.67],['STS-IAG52-1Y','Software and Technical Support, 1 year',1,204.07],['HRTF-IAG52-1Y','Return To Factory Hardware Support, 1 year',1,204.07],['','','',''],['','','','']];
+
+/* ---------- form BOQ ---------- */
+$('boq').innerHTML=LINES.map((l,i)=>`<tr><td><input id="l${i}c" type="text" value="${l[0]}" aria-label="Kode part ${i+1}"></td><td><input id="l${i}d" type="text" value="${l[1]}" aria-label="Deskripsi ${i+1}"></td><td class="n"><input id="l${i}q" type="number" step="1" value="${l[2]}" style="width:70px" aria-label="Qty ${i+1}"></td><td class="n"><input id="l${i}p" type="number" step="0.01" value="${l[3]}" style="width:110px" aria-label="USD ${i+1}"></td><td class="n" id="l${i}s"></td></tr>`).join('');
+
+/* ---------- state ---------- */
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}}
+function collect(){document.querySelectorAll('input,select,textarea').forEach(e=>{if(!e.id)return;S.in[e.id]=(e.type==='checkbox')?e.checked:e.value})}
+function applyIn(){Object.keys(S.in).forEach(id=>{const e=$(id);if(!e)return;if(e.type==='checkbox')e.checked=!!S.in[id];else e.value=S.in[id]})}
+function defaults(){
+  $('po-date').value=iso(today);$('pid-pod').value=iso(today);$('pid-rec').value=iso(today);
+  $('s-del').value=iso(addDays(today,21));
+}
+
+/* ---------- kalkulasi ---------- */
+function lines(){const out=[];for(let i=0;i<LINES.length;i++){const c=$('l'+i+'c').value.trim(),q=+$('l'+i+'q').value||0,p=+$('l'+i+'p').value||0;if(c&&q>0)out.push({code:c,desc:$('l'+i+'d').value,q,p,sub:q*p})}return out}
+function calc(){
+  const L=lines(),usd=L.reduce((a,l)=>a+l.sub,0),kurs=+$('kurs').value||0,rev=+$('rev').value||0;
+  const cogs=usd*kurs,cof=$('cof').checked?cogs*0.01:0,revNet=$('svs').checked?rev*0.84:rev;
+  const inst=$('inst').checked?rev*(+$('instp').value||0)/100:0;
+  const other=cof+inst,gp=revNet-cogs-other,m=revNet>0?gp/revNet*100:0,mk=(cogs+other)>0?(revNet/(cogs+other)-1)*100:0;
+  const thr=+$('thr').value||0,healthy=m>thr&&gp>0,svs=$('svs').checked,mdf=$('mdf').checked;
+  const short=$('eu').value.replace(/^PT\s+/i,'');
+  const name=`Renewal Sangfor - ${$('prod').value} for ${short} (Exp: ${fd($('expiry').value)})`;
+  return {L,usd,kurs,rev,cogs,cof,inst,other,revNet,gp,m,mk,healthy,svs,mdf,name,top:$('top').value,boqTot:+$('boqTot').value||0};
+}
+const TOPT={onpo:'On PO',before:'Before Delivery',a30:'100% 30 days After Delivery',a45:'100% 45 days After Delivery'};
+function drawCalc(){
+  const c=calc();
+  LINES.forEach((_,i)=>{const q=+$('l'+i+'q').value||0,p=+$('l'+i+'p').value||0,ok=$('l'+i+'c').value.trim();$('l'+i+'s').textContent=ok?nf(q*p):''});
+  const warn=[];
+  if(Math.abs(c.usd-c.boqTot)>0.001)warn.push(`Jumlah baris BOQ USD ${nf(c.usd)} berbeda dari grand total dokumen USD ${nf(c.boqTot)} (selisih ${nf(c.boqTot-c.usd)}). Costsheet Asmin memakai jumlah baris. Pakai jumlah baris dan beri tahu Sangfor.`);
+  if(c.svs)warn.push('SVS: harga request dikali 0,84. Approval GM dan Presdir lewat email.');
+  const route=[];
+  if(c.svs)route.push('<b>GM</b> (ci Vinlux) dan <b>Presdir</b> (ci Pony) lewat email');
+  if(c.mdf)route.push('<b>Manager</b> (ko Ernest) dulu, baru <b>GM</b> (ci Vinlux)');
+  if(!c.svs&&!c.mdf)route.push(c.healthy?'<b>Leader</b> (kak Via), CC <b>Manager</b> (ko Ernest) dan <b>GM</b> (ci Vinlux)':'Margin tidak sehat: diskusikan dengan <b>Leader</b> (kak Via) dan <b>Manager</b> (ko Ernest) sebelum lanjut');
+  if($('inst').checked)route.push('Koordinasi internal services dengan <b>ko Ernest</b>');
+  $('calcOut').innerHTML=`<div class="res">
+   <div class="r"><span>BOQ (jumlah baris)</span><span>USD ${nf(c.usd)}</span></div>
+   <div class="r"><span>COGS = USD × ${nf(c.kurs)}</span><span>${rp2(c.cogs)}</span></div>
+   ${c.cof?`<div class="r"><span>CoF 1%</span><span>${rp2(c.cof)}</span></div>`:''}
+   ${c.inst?`<div class="r"><span>Internal services</span><span>${rp2(c.inst)}</span></div>`:''}
+   <div class="r"><span>Revenue${c.svs?' (setelah × 0,84)':''}</span><span>${rp2(c.revNet)}</span></div>
+   <div class="r t"><span>GP</span><span>${rp2(c.gp)}</span></div>
+  </div>
+  <div class="big">${nf(c.m)}% <span class="pill ${c.gp<=0?'bad':c.healthy?'good':'warn'}">${c.gp<=0?'Rugi':c.healthy?'Margin sehat':'Tidak sehat'}</span></div>
+  <p style="margin:0 0 8px;color:var(--muted)">Margin = GP ÷ revenue. Markup di atas COGS: ${nf(c.mk)}%. PO partner dengan PPN 12% (DPP 11/12): ${rp2(c.rev+Math.round(c.rev*11/12*0.12))}. Angka PPN tidak dimasukkan ke SINTA.</p>
+  ${warn.map(w=>`<div class="note">${w}</div>`).join('')}
+  <p style="margin:8px 0 4px;font-weight:600">Jalur review</p><ul style="margin:0;padding-left:20px">${route.map(r=>`<li>${r}</li>`).join('')}</ul>`;
+}
+
+/* ---------- SINTA ---------- */
+function fillSinta(){const c=calc();$('s-name').value=c.name;$('s-rate').value=c.kurs;$('s-rev').value=+c.revNet.toFixed(2);$('s-gp').value=+c.gp.toFixed(2);$('s-eu').value=$('eu').value;$('s-bp').value=$('bp').value;drawSinta()}
+function drawSinta(){
+  const c=calc(),rate=+$('s-rate').value||0,r=+$('s-rev').value||0,g=+$('s-gp').value||0;
+  $('s-revu').value=rate?nf(r/rate):'';$('s-gpu').value=rate?nf(g/rate):'';
+  const eq=(a,b)=>Math.abs(a-b)<=1;
+  const rows=[
+   ['Est Rev (Rp) = revenue kalkulasi sebelum pajak',eq(r,c.revNet),`SINTA ${rp2(r)} · kalkulasi ${rp2(c.revNet)}`+(eq(r,c.revNet*1.11)&&c.revNet>0?' · Angka ini tampak sudah termasuk PPN':'')],
+   ['Est GP (Rp) = GP kalkulasi',eq(g,c.gp),`SINTA ${rp2(g)} · kalkulasi ${rp2(c.gp)}`],
+   ['Rate = rate SICTI',Math.abs(rate-c.kurs)<0.5,`SINTA ${nf(rate)} · SICTI ${nf(c.kurs)}`],
+   ['Project Name memuat "Renewal Sangfor" dan "Exp:"',/Renewal Sangfor/i.test($('s-name').value)&&/Exp:/i.test($('s-name').value),'Format: Renewal Sangfor - [produk] for [end user] (Exp: tanggal)'],
+   ['Est Delivery sekitar 3 minggu dari hari ini atau lebih',$('s-del').value>=iso(addDays(today,20)),'Ini estimasi proses PO ke Sangfor. Update pipeline tiap 2 minggu'],
+   ['End user dan partner terisi',$('s-eu').value.trim()!==''&&$('s-bp').value.trim()!=='','Kalau partner belum ada: Retail and user']
+  ];
+  $('s-chk').innerHTML=rows.map(x=>`<div class="row"><div>${x[0]}<small>${x[2]}</small></div><span class="pill ${x[1]?'good':'bad'}">${x[1]?'Sesuai':'Periksa'}</span></div>`).join('');
+  $('s-sum').innerHTML=`<div class="res"><div class="r"><span>Project</span><span>${$('s-name').value||'-'}</span></div><div class="r"><span>Produk</span><span>${$('s-prod').value}</span></div><div class="r"><span>Total Revenue</span><span>${rp2(r)}</span></div><div class="r"><span>Total GP</span><span>${rp2(g)}</span></div><div class="r"><span>End user / partner</span><span>${$('s-eu').value||'-'} / ${$('s-bp').value||'-'}</span></div></div>`;
+  return rows;
+}
+
+/* ---------- RTU / PO ---------- */
+function drawPO(){
+  const c=calc(),sub=+$('po-sub').value||0,ppn=Math.round(sub*11/12*0.12);
+  const ok=Math.abs(sub-c.rev)<=1;
+  $('po-out').innerHTML=`<div class="res"><div class="r"><span>DPP (11/12)</span><span>${rp2(sub*11/12)}</span></div><div class="r"><span>PPN 12%</span><span>${rp2(ppn)}</span></div><div class="r t"><span>Total PO</span><span>${rp2(sub+ppn)}</span></div></div><p style="margin-top:8px"><span class="pill ${ok?'good':'bad'}">${ok?'Subtotal PO sama dengan harga quotation':'Subtotal PO berbeda dari quotation '+rp2(c.rev)}</span></p>`;
+  const st=['Entry','OnGoing','PO Received'].indexOf($('p-status').value);
+  document.querySelectorAll('#p-bar span').forEach((s,i)=>s.className=i<=st?'on':'');
+  $('chat').innerHTML=S.chat.length?S.chat.map(m=>`<div><b>${m.w}</b> <small>${m.t}</small><br>${m.m}</div>`).join(''):'<small>Belum ada pesan.</small>';
+}
+
+/* ---------- PID ---------- */
+function drawPID(){
+  const c=calc(),st=$('p-status').value;
+  const gate=st==='Entry'?'<div class="note">Status pipeline masih Entry. Menurut catatan, PID baru bisa dibuat setelah Move Ongoing. Kembali ke tahap 3.</div>':'';
+  $('pid-gate').innerHTML=gate;
+  const eq=(a,b)=>Math.abs(a-b)<=1;
+  const rows=[
+   ['Pipeline sudah ditarik (Pipeline Search)',$('pid-name').value!=='','Klik tombol Pipeline Search'],
+   ['Est Revenue sama dengan Est Rev di SINTA',eq(+$('s-rev').value||0,c.revNet),`PID ${$('pid-rev').value||'-'} · kalkulasi ${rp2(c.revNet)}`],
+   ['Installation sesuai kalkulasi',$('pid-inst').value===($('inst').checked?'Yes':'No'),$('inst').checked?'Kalkulasi: ada instalasi, isi Yes':'Kalkulasi: tanpa instalasi, isi No'],
+   ['Nomor PO dan tanggal terisi',$('pid-po').value.trim()!==''&&$('pid-pod').value!=='','Sama dengan PO partner'],
+   ['PO partner dan quotation sudah diunggah',$('pid-upo').checked&&$('pid-uq').checked,'Di List PID: Att PO BP dan Att Quotation = Yes'],
+   ['Term of Payment sesuai kalkulasi',(c.top==='onpo'&&$('pid-tt').value==='onpo')||(c.top==='before'&&$('pid-tt').value==='before')||((c.top==='a30'||c.top==='a45')&&$('pid-tt').value==='after'&&(+$('pid-days').value===(c.top==='a30'?30:45))),'Kalkulasi: '+TOPT[c.top]],
+   ['PIC Role dan Payment Type dipilih',$('pid-role').value!==''&&$('pid-pay').value!=='','Pilihan untuk renewal belum dikonfirmasi']
+  ];
+  $('pid-chk').innerHTML=rows.map(x=>`<div class="row"><div>${x[0]}<small>${x[2]}</small></div><span class="pill ${x[1]?'good':'bad'}">${x[1]?'Sesuai':'Periksa'}</span></div>`).join('');
+  $('pid-no').textContent=S.pidSaved?'PID tersimpan: '+S.pid:'';
+  $('pid-save').disabled=st==='Entry';
+}
+
+/* ---------- CSV ---------- */
+function csvText(){
+  const L=lines();
+  const head='#####  SICTI Upload Template Format  #####';
+  const cols='[PART NO],[DESCRIPTION],[QTY],[PRICE],[STD DISC %],[STD DISC AMT],[ADDT DISC %],[ADDT DISC AMT],[NET PRICE],[SUBTOTAL NET PRICE],[SERIAL],[GROUP],[HEADER],[MES]';
+  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  const rows=L.map(l=>`${l.code},${q(l.desc)},${l.q},${l.p.toFixed(2)},,,,,${l.p.toFixed(2)},${l.sub.toFixed(2)},,,TRUE,FALSE`);
+  return [head,cols,...rows].join('\n');
+}
+function drawCSV(){
+  const c=calc();$('csv').textContent=csvText();
+  $('csv-tb').innerHTML=c.L.map(l=>`<tr><td>${l.code}</td><td class="n">${l.q}</td><td class="n">${nf(l.p)}</td><td class="n">${nf(l.p)}</td><td class="n">${nf(l.sub)}</td></tr>`).join('')+`<tr><td><b>Total</b></td><td></td><td></td><td></td><td class="n"><b>${nf(c.usd)}</b></td></tr>`;
+  const rows=[
+   ['Total subtotal CSV sama dengan jumlah baris BOQ',true,`USD ${nf(c.usd)}`],
+   ['Tidak memakai grand total dokumen bila berbeda',Math.abs(c.usd-c.boqTot)<0.001,`Grand total dokumen USD ${nf(c.boqTot)}`],
+   ['Setiap baris punya kode part dan qty',c.L.length>0&&c.L.every(l=>l.code&&l.q>0),'Satu baris per item BOQ'],
+   ['Harga dalam USD (bukan Rp)',true,'COGS Currency costsheet = USD']
+  ];
+  $('csv-chk').innerHTML=rows.map(x=>`<div class="row"><div>${x[0]}<small>${x[2]}</small></div><span class="pill ${x[1]?'good':'warn'}">${x[1]?'Sesuai':'Periksa'}</span></div>`).join('');
+}
+
+/* ---------- costsheet ---------- */
+function alloc(c){
+  const base=c.cogs>0?c.revNet/c.cogs:0;let acc=0,accO=0;
+  return c.L.map((l,i)=>{const cg=l.sub*c.kurs;let s=cg*base,o=c.cogs>0?c.other*cg/c.cogs:0;
+    if(i===c.L.length-1){s=c.revNet-acc;o=c.other-accO}
+    s=+s.toFixed(2);o=+o.toFixed(2);acc+=s;accO+=o;return {...l,cogs:cg,sales:s,other:o,gp:s-cg-o}});
+}
+function drawCS(){
+  const c=calc(),gate=[];
+  if(!S.pidSaved)gate.push('PID belum disimpan (tahap 4).');
+  if(!$('cs-up').checked)gate.push('CSV belum diunggah.');
+  if(!$('cs-desc').value.trim())gate.push('CS Description kosong.');
+  if(Math.abs((+$('cs-spot').value||0)-c.kurs)>0.5)gate.push(`Spot Rate ${nf(+$('cs-spot').value||0)} berbeda dari rate kalkulasi ${nf(c.kurs)}. Rate harian berubah, jadi hitung ulang kalkulasi bila perlu.`);
+  $('cs-gate').innerHTML=gate.map(g=>`<div class="note">${g}</div>`).join('');
+  if(!S.csDone){$('cs-out').innerHTML='';return}
+  const A=alloc(c),tot=A.reduce((a,l)=>({c:a.c+l.cogs,s:a.s+l.sales,o:a.o+l.other,g:a.g+l.gp}),{c:0,s:0,o:0,g:0});
+  $('cs-out').innerHTML=`<div class="card"><h3>Costsheet ${S.csCode} · ${S.pid}</h3>
+   <div class="f3" style="font-size:13px;margin-bottom:10px"><div>BP: ${$('bp').value}</div><div>EU: ${$('eu').value}</div><div>PO BP No: ${$('pid-po').value}</div><div>TOP: ${TOPT[c.top]}</div><div>Est. Delivery: ${fd($('s-del').value)}</div><div>Presales: ${$('s-pres').value.toUpperCase()}</div></div>
+   <div class="tw"><table><thead><tr><th>Kode</th><th class="n">Qty</th><th class="n">COGS (Rp)</th><th class="n">Sales (Rp)</th><th class="n">Other Exp</th><th class="n">GP Net</th><th class="n">% GP</th></tr></thead><tbody>
+   ${A.map(l=>`<tr><td>${l.code}</td><td class="n">${l.q}</td><td class="n">${nf(l.cogs)}</td><td class="n">${nf(l.sales)}</td><td class="n">${l.other?nf(l.other):'-'}</td><td class="n">${nf(l.gp)}</td><td class="n">${nf(l.sales?l.gp/l.sales*100:0)}</td></tr>`).join('')}
+   <tr><td><b>Total (IDR)</b></td><td></td><td class="n"><b>${nf(tot.c)}</b></td><td class="n"><b>${nf(tot.s)}</b></td><td class="n"><b>${tot.o?nf(tot.o):'-'}</b></td><td class="n"><b>${nf(tot.g)}</b></td><td class="n"><b>${nf(tot.s?tot.g/tot.s*100:0)}</b></td></tr></tbody></table></div>
+   <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">Sales tiap baris = COGS baris × (total sales ÷ total COGS), jadi semua baris memakai markup yang sama seperti di costsheet Asmin. Grand total USD: ${nf(c.usd)}.</p>
+   ${S.soCode?`<p style="margin:8px 0 0"><span class="tag">Generate SO Code</span> <b class="mono">${S.soCode}</b></p>`:'<div class="note">Generate SO tidak dicentang. Jangan lupa membuat SO.</div>'}
+  </div>`;
+}
+
+/* ---------- approval dan order ---------- */
+const AP=['Staff (Anda)','Leader (kak Via)','Manager (ko Ernest)','Director','General Manager (ci Vinlux)'];
+function drawAP(){
+  const c=calc();
+  $('ap-chain').innerHTML=AP.map((a,i)=>`<span class="st ${i<=S.ap?'ok':''}">${a}</span>`).join('<span>→</span>')+`<span class="pill ${S.ap>=AP.length-1?'good':'warn'}">${S.ap>=AP.length-1?'Final Approval: Yes':'Current Approval: '+AP[S.ap].split(' ')[0]}</span>`;
+  $('ap-next').disabled=!S.csDone||S.ap>=AP.length-1;
+  $('ap-extra').innerHTML=(S.csDone?'':'<div class="note">Costsheet belum disimpan (tahap 6).</div>')+(c.svs?'<div class="note info">SVS: tambah approval <b>Presdir</b> (ci Pony) lewat email, di luar urutan SICTI.</div>':'')+(c.mdf?'<div class="note info">MDF/Pcash: pastikan Manager sudah menyetujui sebelum diteruskan ke GM.</div>':'');
+  const paid=$('paid').checked;let v='';
+  if(c.top==='onpo')v=paid?'<span class="pill good">Boleh PO ke Sangfor</span> Partner sudah bayar. Lisensi boleh diproses.':'<span class="pill bad">Tahan PO ke Sangfor</span> On PO: partner wajib sudah bayar dulu. Jangan kasih license kalau belum bayar.';
+  else if(c.top==='before')v=paid?'<span class="pill good">Boleh loading dan delivery</span> Bayar OK.':'<span class="pill warn">Boleh loading ke Sangfor, tahan delivery</span> Cek status bayar partner sebelum delivery. Jangan kasih license kalau belum bayar.';
+  else v=`<span class="pill good">Boleh PO ke Sangfor</span> Partner diberi waktu ${c.top==='a30'?30:45} hari setelah delivery. Kita menalangi, jadi pastikan CoF sudah dipertimbangkan. ${paid?'Partner sudah bayar.':'Tagih sesuai ToP.'} Aturan pelepasan lisensi saat ToP setelah delivery perlu dikonfirmasi.`;
+  $('ord').innerHTML=`<p>${v}</p><ol style="margin:8px 0 0;padding-left:20px"><li>Kirim costsheet dan BOQ dengan harga kita ke Sangfor.</li><li>Pindahkan PO ke kak Via.</li><li>Kirim PDF dan BP ke Channel. Contact information hanya Presales.</li><li>Update pipeline setiap 2 minggu.</li></ol>`;
+  const eq=(a,b)=>Math.abs(a-b)<=1;
+  const A=alloc(c),csS=A.reduce((a,l)=>a+l.sales,0),csG=A.reduce((a,l)=>a+l.gp,0),csC=A.reduce((a,l)=>a+l.cogs,0);
+  const sr=+$('s-rev').value||0,sg=+$('s-gp').value||0,po=+$('po-sub').value||0;
+  const R=[
+   ['SINTA Est Rev = Total Sales costsheet',eq(sr,csS),`${rp2(sr)} · ${rp2(csS)}`],
+   ['SINTA Est GP = GP Net costsheet',eq(sg,csG),`${rp2(sg)} · ${rp2(csG)}`],
+   ['PID Est Revenue = SINTA',eq(+($('pid-rev').value.replace(/[^\d]/g,'')||0)/100,sr)||$('pid-rev').value.replace(/\D/g,'')===String(Math.round(sr*100)),`PID ${$('pid-rev').value||'-'}`],
+   ['Subtotal PO partner = quotation = revenue',eq(po,c.rev),`PO ${rp2(po)} · quotation ${rp2(c.rev)}`],
+   ['COGS costsheet = USD BOQ × rate',eq(csC,c.cogs),`${rp2(csC)} · ${rp2(c.cogs)}`],
+   ['Costsheet final dan SO dibuat',S.ap>=AP.length-1&&!!S.soCode,'Final Approval Yes dan kode SO ada']
+  ];
+  $('fin').innerHTML=R.map(x=>`<div class="row"><div>${x[0]}<small>${x[2]}</small></div><span class="pill ${x[1]?'good':'bad'}">${x[1]?'Sesuai':'Belum'}</span></div>`).join('');
+}
+
+/* ---------- inbox ---------- */
+function mails(){
+  const c=calc(),pid=S.pidSaved?S.pid.replace('HIN/',''):'…';
+  const subj=`Approval Kalkulasi PID-${pid} ${c.name}`;
+  const num=`Project: ${c.name}\nPartner: ${$('bp').value} | End user: ${$('eu').value}\nRevenue (sebelum pajak): ${rp(c.revNet)}\nCOGS: ${rp(c.cogs+c.cof)} (USD ${nf(c.usd)} × ${nf(c.kurs)})\nGP: ${rp(c.gp)} (${nf(c.m)}%)\nTOP: ${TOPT[c.top]}`;
+  const M=[];
+  const add=(stage,kind,to,cc,subject,body,key)=>M.push({stage,kind,to,cc,subject,body,key});
+  if(!c.svs&&!c.mdf){
+    if(c.healthy)add(0,'Email','kak Via (Leader)','ko Ernest (Manager), ci Vinlux (GM)',subj,`Dear Kak Via,\n\nMohon review kalkulasi renewal berikut. Margin sehat dan tidak ada hitungan khusus.\n\n${num}\n\nTerima kasih.\n[Nama Anda]`,'k-leader');
+    else add(0,'Email','kak Via (Leader)','ko Ernest (Manager)',`Diskusi margin renewal ${c.name}`,`Dear Kak Via,\n\nMargin kalkulasi berikut ${nf(c.m)}%, di bawah ambang sehat ${nf(+$('thr').value)}%. Mohon arahannya sebelum saya lanjut.\n\n${num}\n\nTerima kasih.\n[Nama Anda]`,'k-diskusi');
+  }
+  if(c.mdf){
+    add(0,'Email','ko Ernest (Manager)','kak Via (Leader)',subj,`Dear Ko Ernest,\n\nMohon approval kalkulasi dengan MDF/Pcash berikut, sebelum saya teruskan ke GM.\n\n${num}\n\nTerima kasih.\n[Nama Anda]`,'k-mdf1');
+    add(0,'Email','ci Vinlux (GM)','ko Ernest (Manager)',subj,`Dear Ci Vinlux,\n\nKalkulasi dengan MDF/Pcash berikut sudah disetujui ko Ernest. Mohon approval Ci.\n\n${num}\n\nTerima kasih.\n[Nama Anda]`,'k-mdf2');
+  }
+  if(c.svs)add(0,'Email','ci Vinlux (GM), ci Pony (Presdir)','ko Ernest (Manager), kak Via (Leader)',subj,`Dear Ci Vinlux dan Ci Pony,\n\nMohon approval kalkulasi dengan contingency/SVS berikut. Harga request dikalikan 0,84 karena pajak SVS 16%.\n\nHarga request: ${rp(c.rev)}\nSetelah × 0,84: ${rp(c.revNet)}\n${num}\n\nTerima kasih.\n[Nama Anda]`,'k-svs');
+  if($('inst').checked)add(0,'Pesan','ko Ernest (Manager)','',`Koordinasi internal services ${c.name}`,`Dear Ko Ernest,\n\nProject berikut memakai instalasi (PID Installation = Yes). Perkiraan internal services ${nf(+$('instp').value)}%: ${rp(c.inst)}. Mohon koordinasinya.\n\nTerima kasih.\n[Nama Anda]`,'k-inst');
+  add(1,'Email','Kontak partner ('+$('bp').value+')','Presales',`Quotation ${c.name}`,`Dear Bapak/Ibu,\n\nTerlampir quotation renewal ${$('prod').value} untuk ${$('eu').value}.\nTotal sebelum pajak: ${rp(c.rev)}\nTerms of payment: ${TOPT[c.top]}\nQuotation berlaku sampai [tanggal].\n\nTerima kasih.\n[Nama Anda]`,'p-quo');
+  add(1,'Email','Channel','',`PDF dan BP ${c.name}`,`Dear Tim Channel,\n\nTerlampir PDF dan BP untuk ${c.name}.\nContact information hanya Presales.\n\nTerima kasih.\n[Nama Anda]`,'p-ch');
+  add(1,'Aksi','Pengingat pribadi','',`Update pipeline setiap 2 minggu`,`Buka SINTA → Pipeline → Update Pipeline untuk ${c.name}. Perbarui status, tanggal, dan nominal.`,'p-2w');
+  add(2,'Pesan SINTA','kak Sisi','',`Request to Update`,`Dear Kak Sisi, please move PO. Thank You.`,'r-sisi');
+  add(3,'Aksi','Pengingat pribadi','',`Siapkan lampiran PID`,`Siapkan PDF PO ${$('po-no').value} dan quotation. Di List PID, Att PO BP dan Att Quotation harus Yes.`,'pid-att');
+  if($('inst').checked)add(3,'Pesan','ko Ernest (Manager)','',`PID Installation = Yes`,`Dear Ko Ernest,\n\nPID untuk ${c.name} sudah dibuat dengan Installation = Yes. Mohon konfirmasi pengaturan internal services.\n\nTerima kasih.\n[Nama Anda]`,'pid-inst');
+  add(5,'Email','kak Via (Leader)','',`Costsheet ${c.name} siap review`,`Dear Kak Via,\n\nCostsheet ${S.csCode||'[kode]'} untuk ${c.name} sudah disimpan dan menunggu approval di SICTI (Leader, Manager, Director, GM).\n\nTerima kasih.\n[Nama Anda]`,'c-ready');
+  add(6,'Email','Kontak Sangfor','kak Via (Leader)',`Order renewal ${c.name}`,`Dear Sangfor Team,\n\nTerlampir BOQ dengan harga kita dan costsheet untuk renewal ${$('prod').value} (${$('eu').value}).\n\nTerima kasih.\n[Nama Anda]`,'o-sf');
+  add(6,'Pesan','kak Via (Leader)','',`Move PO`,`Dear Kak Via,\n\nMohon bantuan move PO untuk ${c.name}. Partner sudah bayar sesuai ToP.\n\nTerima kasih.\n[Nama Anda]`,'o-via');
+  if(!$('paid').checked&&(c.top==='onpo'||c.top==='before'))add(6,'Email','Kontak partner ('+$('bp').value+')','kak Via (Leader)',`Pembayaran ${c.name}`,`Dear Bapak/Ibu,\n\nSesuai terms of payment (${TOPT[c.top]}), mohon konfirmasi pembayaran untuk PO ${$('po-no').value}. Lisensi diproses setelah pembayaran kami terima.\n\nTerima kasih.\n[Nama Anda]`,'o-pay');
+  if(c.svs)add(6,'Email','ci Pony (Presdir)','ci Vinlux (GM)',`Approval SVS ${c.name}`,`Dear Ci Pony,\n\nMohon approval final SVS untuk ${c.name} sesuai kalkulasi yang sudah disetujui GM.\n\nTerima kasih.\n[Nama Anda]`,'o-pres');
+  return M;
+}
+function drawMails(){
+  const M=mails().filter(m=>S.filter==='all'||m.stage===S.step||(S.step===4&&false));
+  $('f-now').className='btn s'+(S.filter==='now'?'':' o');$('f-all').className='btn s'+(S.filter==='all'?'':' o');
+  const ST=['Kalkulasi','Pipeline','RTU','PID','CSV','Costsheet','Order'];
+  $('mails').innerHTML=M.length?M.map(m=>`<div class="mail ${S.sent[m.key]?'sent':''}"><div class="hd"><span class="tag ${m.kind==='Email'?'g':m.kind==='Aksi'?'w':''}">${m.kind}</span><span class="tag">${ST[m.stage]}</span></div><span class="sj">${m.subject}</span><div class="tc">Ke: ${m.to}${m.cc?`<br>CC: ${m.cc}`:''}</div><details><summary style="cursor:pointer;font-size:13px">Lihat draf</summary><pre>${m.body.replace(/</g,'&lt;')}</pre></details><div class="ac"><button class="btn o s" data-copy="${m.key}" type="button">Salin draf</button><label><input type="checkbox" data-sent="${m.key}" ${S.sent[m.key]?'checked':''}> Sudah dikirim</label></div></div>`).join(''):'<div class="empty">Tidak ada email untuk tahap ini. Pilih Semua untuk melihat seluruhnya.</div>';
+}
+function copyText(t,btn){
+  const done=()=>{if(btn){const o=btn.textContent;btn.textContent='Tersalin';setTimeout(()=>btn.textContent=o,1200)}};
+  try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}
+  function fb(){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+}
+$('mails').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const m=mails().find(x=>x.key===b.dataset.copy);if(m)copyText(`Ke: ${m.to}\n${m.cc?'CC: '+m.cc+'\n':''}Subjek: ${m.subject}\n\n${m.body}`,b)});
+$('mails').addEventListener('change',e=>{const k=e.target.dataset.sent;if(!k)return;S.sent[k]=e.target.checked;persist();drawMails()});
+$('f-now').onclick=()=>{S.filter='now';persist();drawMails()};$('f-all').onclick=()=>{S.filter='all';persist();drawMails()};
+
+/* ---------- navigasi ---------- */
+function drawSteps(){
+  $('steps').innerHTML=STEPS.map((s,i)=>`<li><button type="button" data-go="${i}" class="${i===S.step?'on':''} ${i<S.step?'done':''}"><b>${i+1}</b>${s}</button></li>`).join('');
+  document.querySelectorAll('.panel').forEach(p=>p.hidden=+p.dataset.step!==S.step);
+  $('back').disabled=S.step===0;$('next').disabled=S.step===STEPS.length-1;
+}
+$('steps').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;S.step=+b.dataset.go;refresh()});
+$('back').onclick=()=>{S.step=Math.max(0,S.step-1);refresh();scrollTo(0,0)};
+$('next').onclick=()=>{S.step=Math.min(STEPS.length-1,S.step+1);refresh();scrollTo(0,0)};
+function refresh(){drawSteps();drawCalc();drawSinta();drawPO();drawPID();drawCSV();drawCS();drawAP();drawMails();persist()}
+
+/* ---------- aksi ---------- */
+$('s-auto').onclick=()=>{fillSinta();collect();persist();refresh()};
+$('s-clear').onclick=()=>{['s-name','s-rev','s-gp','s-eu','s-bp','s-rate'].forEach(i=>$(i).value='');refresh();collect();persist()};
+$('rtu-send').onclick=()=>{const m=$('rtu-msg').value.trim();if(!m)return;const t=new Date();S.chat.push({w:'Anda → kak Sisi',t:t.toLocaleString('id-ID'),m:m.replace(/</g,'&lt;')});$('p-status').value='PO Received';collect();refresh()};
+$('pid-search').onclick=()=>{$('pid-name').value=$('s-name').value;$('pid-bp').value=$('s-bp').value;$('pid-rev').value=nf(+$('s-rev').value||0);if(!$('pid-po').value)$('pid-po').value=$('po-no').value;collect();refresh()};
+$('pid-save').onclick=()=>{if(!S.pid)S.pid='HIN/26.'+(2230+Math.floor(Math.random()*60));S.pidSaved=true;if(!$('cs-desc').value)$('cs-desc').value=$('pid-name').value||calc().name;if(!$('cs-spot').value){$('cs-spot').value=calc().kurs;$('cs-fwd').value=calc().kurs}collect();refresh()};
+$('csv-copy').onclick=()=>{copyText(csvText(),null);$('csv-ok').hidden=false;setTimeout(()=>$('csv-ok').hidden=true,1500)};
+$('cs-save').onclick=()=>{drawCS();if($('cs-gate').querySelector('.note')&&(!S.pidSaved||!$('cs-up').checked))return;const d=today,p=n=>String(n).padStart(2,'0');S.csDone=true;if(!S.csCode)S.csCode=`CS/${String(d.getFullYear()).slice(2)}-${p(d.getMonth()+1)}-${p(d.getDate())}/${18000+Math.floor(Math.random()*900)}`;S.soCode=$('cs-so').checked?'SO/'+S.csCode.split('/').slice(1).join('/'):'';collect();refresh()};
+$('ap-next').onclick=()=>{S.ap=Math.min(AP.length-1,S.ap+1);refresh()};
+$('reset').onclick=()=>{if(!confirm||true){try{localStorage.removeItem(KEY)}catch(e){}S={in:{},step:0,pid:'',pidSaved:false,csDone:false,csCode:'',soCode:'',ap:0,pres:false,sent:{},chat:[],filter:'now'};location.reload()}};
+document.addEventListener('input',e=>{if(!e.target.id)return;S.in[e.target.id]=e.target.type==='checkbox'?e.target.checked:e.target.value;
+  if(['cs-up','cs-so'].includes(e.target.id)){}
+  refresh()});
+document.addEventListener('change',e=>{if(!e.target.id)return;S.in[e.target.id]=e.target.type==='checkbox'?e.target.checked:e.target.value;refresh()});
+
+function start(d){
+  const saved=(d&&d.in)?d:(function(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}})();
+  defaults();
+  if(saved&&saved.in){S=Object.assign(S,saved);applyIn()}
+  else{fillSinta();collect()}
+  if(!$('s-name').value&&!(saved&&saved.in))fillSinta();
+  refresh();
+}
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
