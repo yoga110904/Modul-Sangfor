@@ -682,7 +682,7 @@ details[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:18px;align-items:start}
 .box{position:sticky;top:18px;max-height:calc(100dvh - 36px);overflow:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
 @container (max-width:940px){.grid{grid-template-columns:minmax(0,1fr)}.box{position:static;max-height:none}}
-@container (max-width:720px){.steps{display:flex;overflow-x:auto;scrollbar-width:none}.steps li{flex:0 0 118px}}
+@container (max-width:800px){.steps{display:flex;overflow-x:auto;scrollbar-width:none}.steps li{flex:0 0 118px}}
 td input:not([type=checkbox]){min-height:40px;padding:0 10px;font-size:14px}
 #boq td:nth-child(1){min-width:140px}#boq td:nth-child(2){min-width:140px}#boq td{vertical-align:middle;padding:7px 5px}#boq td:last-child{padding-right:14px}
 td.n{letter-spacing:-.03em}.work th,.work td{padding-inline:8px}#boq td.n input{text-align:right}
@@ -732,7 +732,17 @@ pre.csv{background:var(--field);border:1px solid var(--line);border-radius:15px;
 .steps button i{display:none}.steps button b{display:grid;place-items:center;flex:none;width:30px;height:30px;margin:0;border-radius:12px;background:var(--field);color:var(--ink);font-weight:600}
 .steps button:hover{background:var(--field)}
 .steps .on button,.steps button.on{background:var(--accent-soft)}.steps .on b{background:var(--cobalt);color:var(--on)}.steps .done b{background:var(--good-soft);color:var(--good)}
-@container (max-width:720px){.steps li{flex:0 0 150px}}
+@container (max-width:800px){.steps li{flex:0 0 150px}}
+@container (max-width:600px){
+  .tw:has(#boq) table,.tw:has(#boq) thead,#boq{display:block}
+  .tw:has(#boq) tr{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px 10px;padding:12px;border-bottom:1px solid var(--line)}
+  #boq tr:last-child{border:0}.tw:has(#boq) thead tr{gap:2px 10px}
+  .tw:has(#boq) :is(th,td):nth-child(-n+2){grid-column:1/-1}
+  .tw:has(#boq) :is(th,td){min-width:0!important;padding:0!important;border:0}
+  #boq input{width:100%!important}
+  .tw:has(#csv-tb) :is(th,td){padding-inline:4px;font-size:12px}
+}
+@container (max-width:320px){.bar span{padding-inline:2px;font-size:12px}}
 
 /* tampilan ramah */
 :root{--f-body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--f-mono:var(--f-body)}
